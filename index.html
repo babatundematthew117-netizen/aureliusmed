@@ -1,0 +1,3114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelius Class — Department of Medicine and Surgery, DELSU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oxford: {
+              950: '#070F1E',
+              900: '#0B192C',
+              800: '#152945',
+              700: '#1E3A60',
+              600: '#2C5182',
+              500: '#3D6A9E',
+            },
+            gold: {
+              100: '#FEF9E6',
+              200: '#FDF0C3',
+              300: '#F9E08B',
+              400: '#F5CE53',
+              500: '#D4AF37',
+              600: '#B08E27',
+              700: '#8C6F1B',
+            },
+            slateBg: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            crest: ['Cinzel', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .gold-accent-shimmer {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5CE53 50%, #B08E27 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(11, 25, 44, 0.06), 0 4px 12px -2px rgba(11, 25, 44, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-slateBg-100 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-gold-500 selection:text-oxford-950">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-stack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-oxford-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slateBg-200">
+      <div class="flex items-start gap-3.5 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-lg font-bold text-oxford-900">Confirm Action</h3>
+          <p id="confirm-desc" class="text-sm text-slate-600 mt-1 leading-relaxed">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 mt-6">
+        <button id="confirm-cancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slateBg-100 transition">Cancel</button>
+        <button id="confirm-proceed" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-red-600 text-white hover:bg-red-700 transition shadow-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Authentication Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-oxford-950/80 backdrop-blur-sm p-4">
+    <div class="bg-oxford-900 text-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-gold-500/40 relative">
+      <button id="close-admin-modal" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 rounded-xl hover:bg-oxford-800 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="flex items-center gap-3.5 mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-crest text-lg font-bold text-gold-400 tracking-wide">Admin Portal Access</h3>
+          <p class="text-xs text-slate-300">Aurelius Class Academic Committee</p>
+        </div>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="admin-pass-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Enter Admin Password</label>
+          <input id="admin-pass-input" type="password" autocomplete="off" placeholder="••••••••••••" required
+            class="w-full px-4 py-3 rounded-xl bg-oxford-800 border border-oxford-700 text-white placeholder-slate-400 focus:outline-none focus:border-gold-500 text-sm" />
+        </div>
+        <p id="admin-error-msg" class="text-xs text-red-400 hidden font-medium">Invalid password. Please verify and try again.</p>
+        <button type="submit" class="w-full py-3 rounded-xl gold-accent-shimmer text-oxford-950 font-extrabold text-sm hover:brightness-105 transition shadow-lg">
+          Authenticate &amp; Enter
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Exam Scientific Calculator Modal (Strictly +, -, /, sqrt, sin, cos, tan, digits, parentheses) -->
+  <div id="calc-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-oxford-950/60 backdrop-blur-[2px] p-4">
+    <div class="bg-oxford-900 text-white rounded-3xl w-full max-w-xs p-5 shadow-2xl border border-gold-500/40">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-400">CBT Calculator (DEG)</span>
+        </div>
+        <button id="close-calc-btn" type="button" class="text-slate-300 hover:text-white p-1.5 rounded-lg bg-oxford-800 hover:bg-oxford-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Display -->
+      <div class="bg-oxford-950 rounded-2xl p-3.5 mb-3.5 border border-oxford-700 text-right">
+        <div id="calc-expr" class="text-xs text-slate-400 h-4 overflow-x-auto no-scrollbar whitespace-nowrap"></div>
+        <div id="calc-out" class="text-2xl font-bold text-gold-300 tracking-tight overflow-x-auto no-scrollbar whitespace-nowrap mt-1">0</div>
+      </div>
+      <!-- Keys Grid -->
+      <div class="grid grid-cols-4 gap-2 text-sm font-bold">
+        <button type="button" data-key="sin(" class="calc-key py-2.5 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-gold-400 border border-oxford-700">sin</button>
+        <button type="button" data-key="cos(" class="calc-key py-2.5 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-gold-400 border border-oxford-700">cos</button>
+        <button type="button" data-key="tan(" class="calc-key py-2.5 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-gold-400 border border-oxford-700">tan</button>
+        <button type="button" data-key="√(" class="calc-key py-2.5 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-gold-400 border border-oxford-700">√</button>
+
+        <button type="button" data-key="(" class="calc-key py-2.5 rounded-xl bg-oxford-800/70 hover:bg-oxford-700 text-slate-300">(</button>
+        <button type="button" data-key=")" class="calc-key py-2.5 rounded-xl bg-oxford-800/70 hover:bg-oxford-700 text-slate-300">)</button>
+        <button type="button" data-key="C" class="calc-key py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30">C</button>
+        <button type="button" data-key="DEL" class="calc-key py-2.5 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-slate-200">⌫</button>
+
+        <button type="button" data-key="7" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">7</button>
+        <button type="button" data-key="8" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">8</button>
+        <button type="button" data-key="9" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">9</button>
+        <button type="button" data-key="/" class="calc-key py-3 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-400">÷</button>
+
+        <button type="button" data-key="4" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">4</button>
+        <button type="button" data-key="5" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">5</button>
+        <button type="button" data-key="6" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">6</button>
+        <button type="button" data-key="-" class="calc-key py-3 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-400">−</button>
+
+        <button type="button" data-key="1" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">1</button>
+        <button type="button" data-key="2" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">2</button>
+        <button type="button" data-key="3" class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">3</button>
+        <button type="button" data-key="+" class="calc-key py-3 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-400">+</button>
+
+        <button type="button" data-key="0" class="calc-key col-span-2 py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">0</button>
+        <button type="button" data-key="." class="calc-key py-3 rounded-xl bg-oxford-800 hover:bg-oxford-700">.</button>
+        <button type="button" data-key="=" class="calc-key py-3 rounded-xl gold-accent-shimmer text-oxford-950 font-extrabold text-base shadow">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Top Navy Bar -->
+  <header class="bg-oxford-900 text-white border-b-2 border-gold-500 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3">
+      <!-- Brand & Emblem -->
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div id="header-emblem-container" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slateBg-50 p-1 border-2 border-gold-500 shadow-md shrink-0 flex items-center justify-center overflow-hidden"></div>
+        <div class="min-w-0">
+          <h1 class="font-crest text-base sm:text-xl font-extrabold tracking-wider text-white truncate">AURELIUS CLASS</h1>
+          <p class="text-[11px] sm:text-xs text-gold-300 font-medium truncate">Department of Medicine and Surgery • Delta State University, Abraka</p>
+        </div>
+      </div>
+
+      <!-- Right Side Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Cloud Sync Status Pill -->
+        <div id="cloud-sync-pill" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-oxford-950/80 border border-oxford-700 text-[11px] font-semibold text-slate-300">
+          <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="cloud-sync-text">Syncing...</span>
+        </div>
+
+        <!-- Student Pill (when logged in) -->
+        <div id="nav-student-badge" class="hidden items-center gap-2 bg-oxford-800/95 border border-gold-500/35 px-3 py-1.5 rounded-xl">
+          <div id="nav-student-initials" class="w-7 h-7 rounded-lg bg-gold-500 text-oxford-950 font-extrabold text-xs flex items-center justify-center">AC</div>
+          <div class="hidden md:block text-left">
+            <div id="nav-student-name" class="text-xs font-bold text-white leading-tight"></div>
+            <div id="nav-student-matric" class="text-[10px] text-gold-300 font-mono"></div>
+          </div>
+          <button id="student-logout-btn" type="button" class="ml-1 text-xs font-bold text-slate-300 hover:text-red-400 px-2 py-1 rounded-lg hover:bg-oxford-900 transition">
+            Logout
+          </button>
+        </div>
+
+        <!-- Admin Active Pill -->
+        <div id="nav-admin-badge" class="hidden items-center gap-2 bg-gold-500/20 border border-gold-500/50 px-3 py-1.5 rounded-xl">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          <span class="text-xs font-bold text-gold-300">Admin Mode</span>
+          <button id="admin-exit-btn" type="button" class="ml-1 text-xs font-bold bg-oxford-950 text-white hover:text-gold-400 px-2.5 py-1 rounded-lg transition">
+            Exit
+          </button>
+        </div>
+
+        <!-- Top-Right Admin Portal Button -->
+        <button id="open-admin-btn" type="button" title="Administrator Portal"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-oxford-800 hover:bg-oxford-700 border border-gold-500/45 text-gold-300 text-xs font-bold transition shadow-sm">
+          <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Admin Portal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Viewport -->
+  <main class="flex-1 flex flex-col">
+
+    <!-- ==================== 1. STUDENT LOGIN VIEW ==================== -->
+    <section id="view-login" class="flex-1 flex items-center justify-center px-4 py-10 sm:py-14 bg-gradient-to-br from-slateBg-100 via-white to-slateBg-200">
+      <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl border border-slateBg-200 overflow-hidden card-shadow">
+        <!-- Left Crest Showcase Panel -->
+        <div class="lg:col-span-5 bg-oxford-900 text-white p-8 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden border-b lg:border-b-0 lg:border-r border-gold-500/30">
+          <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#D4AF37 1px, transparent 1px); background-size: 20px 20px;"></div>
+          <div id="login-emblem-container" class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-slateBg-50 p-2.5 border-4 border-gold-500 shadow-2xl mb-6 flex items-center justify-center relative z-10 overflow-hidden"></div>
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-[11px] font-bold uppercase tracking-widest mb-2 relative z-10">
+            DELSU • Abraka
+          </span>
+          <h2 class="font-crest text-2xl sm:text-3xl font-extrabold text-gold-400 tracking-wide relative z-10">AURELIUS CLASS</h2>
+          <p class="font-serif italic text-sm text-slate-200 mt-1 relative z-10">Department of Medicine &amp; Surgery</p>
+          <div class="w-16 h-0.5 bg-gold-500/50 my-4 relative z-10"></div>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-xs relative z-10">
+            Structured clinical &amp; pre-clinical practice, topic flashcards, and curated medical textbooks synced via Cloud Firestore.
+          </p>
+        </div>
+
+        <!-- Right Login Form Panel -->
+        <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-slateBg-50/60">
+          <div class="mb-7">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-oxford-700">Student Academic Portal</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-oxford-900 mt-1">Sign In to Portal</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Enter your registered DELSU Matriculation Number to access CBT mocks, topic flashcards, and textbooks.</p>
+          </div>
+
+          <form id="student-login-form" class="space-y-5">
+            <div>
+              <label for="matric-input" class="block text-xs font-bold uppercase tracking-wider text-oxford-900 mb-2">Matriculation Number</label>
+              <input id="matric-input" type="text" placeholder="Enter your matriculation number" required
+                class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-oxford-900 font-bold uppercase tracking-wide placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 text-sm transition shadow-xs" />
+            </div>
+
+            <div id="login-error-box" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+              Matriculation number not found on the Aurelius Class register. Please contact the Class Academic Admin.
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-oxford-900 hover:bg-oxford-800 text-gold-400 font-extrabold text-sm tracking-wide transition shadow-lg flex items-center justify-center gap-2 border border-gold-500/40">
+              <span>Enter Student Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </form>
+
+          <!-- Registered Matric Chips -->
+          <div class="mt-8 pt-6 border-t border-slateBg-200">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">Click to rectify any issue that may arise<h6 style="color: blue;"><b><a href="https://wa.me/+2348083825531">ADMIN</a></b></h6></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STUDENT PORTAL VIEW ==================== -->
+    <section id="view-student" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+      <!-- Top Navigation Ribbon -->
+      <div id="student-portal-chrome" class="mb-6 space-y-3">
+        <div class="bg-white rounded-2xl p-2.5 sm:px-5 border border-slateBg-200 card-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <nav class="flex flex-wrap gap-1.5 bg-slateBg-100 p-1 rounded-xl border border-slateBg-200">
+            <button type="button" data-stab="cbt" class="student-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-oxford-900 text-gold-400 shadow-xs">
+              Practice CBT
+            </button>
+            <button type="button" data-stab="flashcards" class="student-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-white">
+              Flashcards
+            </button>
+            <button type="button" data-stab="textbooks" class="student-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-white">
+              Library &amp; Textbooks
+            </button>
+            <button type="button" data-stab="history" class="student-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-white">
+              My History
+            </button>
+          </nav>
+
+          <div class="flex items-center justify-between lg:justify-end gap-2.5 px-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-500 shrink-0"></span>
+            <span id="banner-student-name" class="text-sm font-extrabold text-oxford-900 truncate"></span>
+            <span id="banner-student-matric" class="text-xs font-mono font-semibold text-slate-500 hidden sm:inline"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB A: PRACTICE CBT SETUP -->
+      <div id="stab-cbt" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Column 1 (Left 4 cols): Subject & Course Selector + Pool/Duration + Start Button -->
+          <div class="lg:col-span-4 bg-white rounded-3xl p-5 sm:p-6 border border-slateBg-200 card-shadow space-y-5">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slateBg-100">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-oxford-900">Subject &amp; Course Selector</h3>
+                <p class="text-xs text-slate-500 mt-0.5">All topics included by default; customize anytime.</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button id="select-all-courses-btn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slateBg-100 hover:bg-slateBg-200 text-oxford-900 transition">All</button>
+                <button id="clear-all-courses-btn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slateBg-100 hover:bg-slateBg-200 text-slate-600 transition">None</button>
+              </div>
+            </div>
+
+            <div id="cbt-course-topic-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+
+            <!-- Question Count & Timer Inputs -->
+            <div class="pt-4 border-t border-slateBg-100 space-y-3.5">
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slateBg-200">
+                <span class="text-xs font-bold text-slate-600">Available Pool</span>
+                <span id="pool-count-badge" class="text-xs font-extrabold text-oxford-900 bg-gold-500/20 border border-gold-500/40 px-2.5 py-0.5 rounded-lg">0 Questions</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="cbt-num-questions" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">Questions</label>
+                  <input id="cbt-num-questions" type="number" min="1" max="500" value="10"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-oxford-900 font-extrabold text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+                <div>
+                  <label for="cbt-duration-mins" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">Duration (Mins)</label>
+                  <input id="cbt-duration-mins" type="number" min="1" max="300" value="10"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-oxford-900 font-extrabold text-sm focus:outline-none focus:border-gold-500" />
+                </div>
+              </div>
+
+              <button id="start-cbt-btn" type="button"
+                class="w-full py-3.5 px-5 rounded-xl bg-oxford-900 hover:bg-oxford-800 text-gold-400 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition shadow-md border border-gold-500/40 flex items-center justify-center gap-2">
+                <span>Start CBT Examination</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Column 2 (Center 5 cols): CBT Session Readiness & Guide Card -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slateBg-100">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-oxford-600">Examination Hall Ready</span>
+                <h3 class="text-lg font-extrabold text-oxford-900 mt-0.5">CBT Session Guide</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-oxford-900 text-gold-400 text-xs font-bold">DELSU CBT</span>
+            </div>
+
+            <div class="space-y-3.5 text-xs sm:text-sm text-slate-600">
+              <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-xl bg-oxford-900 text-gold-400 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <div class="font-bold text-oxford-900">Course Filter Bar During Exam</div>
+                  <p class="text-xs text-slate-500 mt-0.5">Switch seamlessly between <strong>All Questions</strong> or a single course while scrolling.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-xl bg-oxford-900 text-gold-400 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <div class="font-bold text-oxford-900">Built-In Exam Calculator</div>
+                  <p class="text-xs text-slate-500 mt-0.5">Access addition (+), subtraction (−), division (/), square root (√), sin, cos, and tan inside the exam bar.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-xl bg-oxford-900 text-gold-400 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <div class="font-bold text-oxford-900">Instant Score &amp; Step Corrections</div>
+                  <p class="text-xs text-slate-500 mt-0.5">Upon submission, view your score immediately and inspect every question, your choice, and the correction.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3 (Right 3 cols): Stacked Study Widgets -->
+          <div class="lg:col-span-3 space-y-5">
+            <div class="bg-white rounded-3xl p-5 border border-slateBg-200 card-shadow">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-sm font-extrabold text-oxford-900">Flashcard Decks</h4>
+                <span class="text-[11px] font-bold text-oxford-900 bg-gold-500/20 px-2 py-0.5 rounded-md">Study Cards</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-3.5">Pick a course code and topic to open a scrollable card deck.</p>
+              <button type="button" onclick="document.querySelector('[data-stab=flashcards]').click()"
+                class="w-full py-2.5 px-4 rounded-xl bg-slateBg-50 hover:bg-oxford-900 text-oxford-900 hover:text-gold-400 border border-slateBg-200 font-bold text-xs transition">
+                Browse Flashcard Topics →
+              </button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-slateBg-200 card-shadow">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-sm font-extrabold text-oxford-900">Drive Textbooks</h4>
+                <span class="text-[11px] font-bold text-oxford-900 bg-slateBg-100 px-2 py-0.5 rounded-md border border-slateBg-200">PDFs</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-3.5">Direct Google Drive links to departmental textbooks and notes.</p>
+              <button type="button" onclick="document.querySelector('[data-stab=textbooks]').click()"
+                class="w-full py-2.5 px-4 rounded-xl bg-slateBg-50 hover:bg-oxford-900 text-oxford-900 hover:text-gold-400 border border-slateBg-200 font-bold text-xs transition">
+                Open Textbook Library →
+              </button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-slateBg-200 card-shadow">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-sm font-extrabold text-oxford-900">My History</h4>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Private</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-3.5">Review past mock scores, inspect corrections, or delete old entries.</p>
+              <button type="button" onclick="document.querySelector('[data-stab=history]').click()"
+                class="w-full py-2.5 px-4 rounded-xl bg-slateBg-50 hover:bg-oxford-900 text-oxford-900 hover:text-gold-400 border border-slateBg-200 font-bold text-xs transition">
+                View Score History →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB A2: ACTIVE CBT EXAMINATION INTERFACE -->
+      <div id="stab-exam-active" class="hidden space-y-5">
+        <div class="sticky top-16 sm:top-20 z-20 bg-oxford-900 text-white rounded-2xl p-4 shadow-xl border border-gold-500/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
+              <div class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                Answered: <span id="exam-answered-count" class="text-white text-sm ml-0.5">0</span>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+                Unanswered: <span id="exam-unanswered-count" class="text-white text-sm ml-0.5">0</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+              <button id="open-calc-btn" type="button"
+                class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-oxford-800 hover:bg-oxford-700 border border-gold-500/40 text-gold-300 text-xs font-bold transition">
+                <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                <span>Calculator</span>
+              </button>
+
+              <div id="exam-timer-box" class="px-3.5 py-2 rounded-xl bg-oxford-950 border border-gold-500/40 font-mono text-sm sm:text-base font-extrabold text-gold-400 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="exam-timer-display">10:00</span>
+              </div>
+
+              <button id="submit-exam-btn" type="button"
+                class="px-4 py-2 rounded-xl gold-accent-shimmer text-oxford-950 font-extrabold text-xs sm:text-sm hover:brightness-105 transition shadow">
+                Submit Exam
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-oxford-800 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Filter View:</span>
+            <div id="exam-course-filter-pills" class="flex items-center gap-2"></div>
+          </div>
+        </div>
+
+        <div id="exam-questions-container" class="space-y-4 pb-12"></div>
+      </div>
+
+      <!-- TAB A3: EXAM RESULT & CORRECTIONS VIEW -->
+      <div id="stab-exam-result" class="hidden space-y-6 pb-12">
+        <div class="bg-oxford-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gold-500/40 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <button id="back-from-result-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 hover:underline mb-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+              <span id="back-from-result-label">Back to Practice Setup</span>
+            </button>
+            <h3 class="font-crest text-2xl sm:text-3xl font-extrabold text-white">Examination Summary &amp; Corrections</h3>
+            <p id="result-meta-text" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-5 bg-oxford-950/80 px-6 py-4 rounded-2xl border border-gold-500/40 shrink-0">
+            <div class="text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Score</div>
+              <div id="result-score-fraction" class="text-2xl sm:text-3xl font-extrabold text-gold-400">0 / 0</div>
+            </div>
+            <div class="w-px h-10 bg-oxford-700"></div>
+            <div class="text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Percentage</div>
+              <div id="result-score-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="result-corrections-list" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB B: FLASHCARDS SECTION -->
+      <div id="stab-flashcards" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slateBg-200 card-shadow">
+          <div class="mb-6">
+            <h3 class="text-xl font-extrabold text-oxford-900">Topic Flashcards</h3>
+            <p class="text-sm text-slate-500 mt-1">Select a course code and choose a topic to open interactive high-yield medical study cards.</p>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Step 1: Select Course Code</label>
+            <div id="fc-course-pills" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Step 2: Select Topic Deck</label>
+            <div id="fc-topic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASHCARD POP-OUT DECK MODAL -->
+      <div id="flashcard-deck-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-oxford-950/85 backdrop-blur-sm p-4">
+        <div class="bg-slateBg-50 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gold-500/40 flex flex-col max-h-[90vh]">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-slateBg-200">
+            <div>
+              <span id="fc-modal-course" class="px-2.5 py-0.5 rounded-lg bg-oxford-900 text-gold-400 text-xs font-bold"></span>
+              <h3 id="fc-modal-topic" class="text-lg sm:text-xl font-extrabold text-oxford-900 mt-1"></h3>
+            </div>
+            <button id="close-fc-modal" type="button" class="p-2 rounded-xl bg-slateBg-200 hover:bg-slate-300 text-slate-700 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div id="fc-modal-scroll-list" class="flex-1 overflow-y-auto py-5 space-y-5 pr-1"></div>
+
+          <div class="pt-3 border-t border-slateBg-200 flex items-center justify-between text-xs text-slate-500">
+            <span>Tap any card to flip between Concept &amp; Detailed Explanation</span>
+            <span id="fc-modal-count" class="font-bold text-oxford-900">0 Cards</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB C: TEXTBOOKS & GOOGLE DRIVE REPOSITORY -->
+      <div id="stab-textbooks" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slateBg-200 card-shadow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-xl font-extrabold text-oxford-900">Departmental Textbooks &amp; PDF Library</h3>
+              <p class="text-sm text-slate-500 mt-1">Click any textbook or lecture PDF below to open and download directly from Google Drive.</p>
+            </div>
+            <div id="tb-course-filter" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="textbooks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- TAB D: STUDENT PRIVATE HISTORY -->
+      <div id="stab-history" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slateBg-200 card-shadow">
+          <div class="mb-6">
+            <h3 class="text-xl font-extrabold text-oxford-900">My Practice History &amp; Corrections</h3>
+            <p class="text-sm text-slate-500 mt-1">Private to your account. Click any past mock test to review the questions you answered and study the corrections.</p>
+          </div>
+
+          <div id="student-history-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ADMIN PORTAL VIEW ==================== -->
+    <section id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <!-- Admin Header Banner -->
+      <div class="bg-oxford-900 text-white rounded-3xl p-6 sm:p-8 mb-6 shadow-lg border border-gold-500/35 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+            Aurelius Class Academic Executive Suite
+          </div>
+          <h2 class="font-crest text-2xl sm:text-3xl font-extrabold text-gold-400">Administrator Dashboard</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Manage student registration, CBT question banks, topic flashcards, Google Drive textbooks, and class crest in Firestore.</p>
+        </div>
+
+        <!-- Logo Customizer Upload Box -->
+        <div class="bg-oxford-950/80 border border-gold-500/30 rounded-2xl p-4 flex items-center gap-4 shrink-0">
+          <div id="admin-emblem-preview" class="w-12 h-12 rounded-xl bg-slateBg-50 p-1 border border-gold-500 flex items-center justify-center overflow-hidden shrink-0"></div>
+          <div>
+            <div class="text-xs font-bold text-white">Class Emblem / PNG Logo</div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-oxford-950 font-bold text-xs transition">
+                <span>Upload Logo</span>
+                <input id="admin-logo-upload" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="admin-logo-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-oxford-800 hover:bg-oxford-700 text-slate-300 text-xs font-semibold transition">
+                Default Crest
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-atab="students" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-oxford-900 text-gold-400 shadow transition">
+          Student Register
+        </button>
+        <button type="button" data-atab="questions" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slateBg-200 hover:bg-slateBg-100 transition">
+          Question Bank
+        </button>
+        <button type="button" data-atab="flashcards" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slateBg-200 hover:bg-slateBg-100 transition">
+          Flashcards
+        </button>
+        <button type="button" data-atab="textbooks" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slateBg-200 hover:bg-slateBg-100 transition">
+          Textbooks (Drive Links)
+        </button>
+        <button type="button" data-atab="maintenance" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slateBg-200 hover:bg-slateBg-100 transition">
+          Storage &amp; History Wipe
+        </button>
+      </div>
+
+      <!-- ADMIN TAB 1: STUDENT REGISTRATION -->
+      <div id="atab-students" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow h-fit">
+          <h3 id="reg-student-form-title" class="text-lg font-extrabold text-oxford-900 mb-1">Register New Student</h3>
+          <p class="text-xs text-slate-500 mb-5">Add or edit an Aurelius Class member by full name and matriculation number.</p>
+          <form id="admin-register-student-form" class="space-y-4">
+            <input id="edit-student-id" type="hidden" value="" />
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Student Full Name</label>
+              <input id="reg-student-name" type="text" placeholder="Full name" required
+                class="w-full px-4 py-3 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-medium focus:outline-none focus:border-gold-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Matriculation Number</label>
+              <input id="reg-student-matric" type="text" placeholder="Matriculation number" required
+                class="w-full px-4 py-3 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-bold uppercase focus:outline-none focus:border-gold-500" />
+            </div>
+            <div class="flex gap-2">
+              <button id="reg-student-submit-btn" type="submit" class="flex-1 py-3.5 rounded-xl bg-oxford-900 hover:bg-oxford-800 text-gold-400 font-bold text-sm transition shadow">
+                Add Student to Register
+              </button>
+              <button id="cancel-edit-student-btn" type="button" class="hidden px-4 py-3.5 rounded-xl bg-slateBg-100 hover:bg-slateBg-200 text-slate-700 font-bold text-sm transition">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-oxford-900">Registered Class Roster</h3>
+              <p class="text-xs text-slate-500">Student scores are strictly confidential and never visible to administrators.</p>
+            </div>
+            <input id="admin-student-search" type="text" placeholder="Search name or matric..."
+              class="px-3.5 py-2 rounded-xl bg-slateBg-50 border border-slate-300 text-xs font-medium focus:outline-none focus:border-gold-500 w-full sm:w-56" />
+          </div>
+          <div id="admin-students-list" class="divide-y divide-slateBg-100 max-h-[460px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: QUESTION BANK MANAGER -->
+      <div id="atab-questions" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow">
+            <h3 id="sq-form-title" class="text-lg font-extrabold text-oxford-900 mb-1">Upload Single Question</h3>
+            <p class="text-xs text-slate-500 mb-5">Every question must be tagged with both a Course Code and a Topic.</p>
+
+            <form id="admin-single-q-form" class="space-y-3.5">
+              <input id="edit-q-id" type="hidden" value="" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Course Code</label>
+                  <input id="sq-course" type="text" placeholder="e.g. ANA 201" required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-bold uppercase focus:outline-none focus:border-gold-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Topic</label>
+                  <input id="sq-topic" type="text" placeholder="Topic name" required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-medium focus:outline-none focus:border-gold-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Question Stem</label>
+                <textarea id="sq-text" rows="3" placeholder="Enter question text..." required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm focus:outline-none focus:border-gold-500"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Option A</label>
+                  <input id="sq-opt-a" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slateBg-50 border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Option B</label>
+                  <input id="sq-opt-b" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slateBg-50 border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Option C</label>
+                  <input id="sq-opt-c" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slateBg-50 border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Option D</label>
+                  <input id="sq-opt-d" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slateBg-50 border border-slate-300 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Correct Answer</label>
+                  <select id="sq-answer" class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-bold text-oxford-900">
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Explanation / Correction Note</label>
+                  <input id="sq-explanation" type="text" placeholder="Explanation for correction view..." required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm" />
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button id="sq-submit-btn" type="submit" class="flex-1 py-3 rounded-xl bg-oxford-900 hover:bg-oxford-800 text-gold-400 font-bold text-sm transition shadow">
+                  Save Question to Bank
+                </button>
+                <button id="cancel-edit-q-btn" type="button" class="hidden px-4 py-3 rounded-xl bg-slateBg-100 hover:bg-slateBg-200 text-slate-700 font-bold text-sm transition">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-lg font-extrabold text-oxford-900">Bulk Upload via JSON</h3>
+                <button id="load-q-json-template-btn" type="button" class="text-xs font-bold text-oxford-700 hover:underline">
+                  Insert Blank JSON Template
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 mb-4">Paste a JSON array of questions or upload a <code class="bg-slateBg-100 px-1.5 py-0.5 rounded font-mono">.json</code> file. Each item requires <code class="font-mono">course</code>, <code class="font-mono">topic</code>, <code class="font-mono">question</code>, <code class="font-mono">options</code>, <code class="font-mono">answer</code>, and <code class="font-mono">explanation</code>.</p>
+
+              <div class="mb-3">
+                <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slateBg-100 hover:bg-slateBg-200 text-oxford-900 text-xs font-bold cursor-pointer transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  <span>Choose .json File</span>
+                  <input id="q-json-file-input" type="file" accept=".json,application/json" class="hidden" />
+                </label>
+              </div>
+
+              <textarea id="bulk-q-json-textarea" rows="11" placeholder='[{"course":"","topic":"","question":"","options":{"A":"","B":"","C":"","D":""},"answer":"","explanation":""}]'
+                class="w-full px-3.5 py-3 rounded-xl bg-oxford-950 text-emerald-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
+            </div>
+
+            <button id="process-bulk-q-btn" type="button" class="w-full py-3 rounded-xl gold-accent-shimmer text-oxford-950 font-extrabold text-sm hover:brightness-105 transition shadow mt-4">
+              Import JSON Questions
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="text-base font-extrabold text-oxford-900">Uploaded Questions Overview</h4>
+            <span id="admin-total-q-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-oxford-900 text-gold-400">0 Questions</span>
+          </div>
+          <div id="admin-question-summary-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6"></div>
+
+          <div class="pt-5 border-t border-slateBg-100">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <h5 class="text-sm font-extrabold text-oxford-900">All Uploaded Questions (Edit or Delete)</h5>
+              <input id="admin-q-search" type="text" placeholder="Filter by course, topic, or text..."
+                class="px-3.5 py-2 rounded-xl bg-slateBg-50 border border-slate-300 text-xs font-medium focus:outline-none focus:border-gold-500 w-full sm:w-64" />
+            </div>
+            <div id="admin-questions-list" class="space-y-3 max-h-[460px] overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: FLASHCARD MANAGER -->
+      <div id="atab-flashcards" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow">
+            <h3 id="fc-form-title" class="text-lg font-extrabold text-oxford-900 mb-1">Create Topic Flashcard</h3>
+            <p class="text-xs text-slate-500 mb-5">Add or edit high-yield study flashcards grouped by Course Code and Topic.</p>
+
+            <form id="admin-fc-form" class="space-y-4">
+              <input id="edit-fc-id" type="hidden" value="" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Course Code</label>
+                  <input id="fc-input-course" type="text" placeholder="Course code" required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-bold uppercase" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Topic</label>
+                  <input id="fc-input-topic" type="text" placeholder="Topic name" required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-medium" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Front (Term / Concept / Prompt)</label>
+                <input id="fc-input-front" type="text" placeholder="Flashcard front" required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Back (Detailed Notes / Explanation)</label>
+                <textarea id="fc-input-back" rows="4" placeholder="Flashcard back notes..." required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm"></textarea>
+              </div>
+              <div class="flex gap-2">
+                <button id="fc-submit-btn" type="submit" class="flex-1 py-3 rounded-xl bg-oxford-900 hover:bg-oxford-800 text-gold-400 font-bold text-sm transition shadow">
+                  Save Flashcard
+                </button>
+                <button id="cancel-edit-fc-btn" type="button" class="hidden px-4 py-3 rounded-xl bg-slateBg-100 hover:bg-slateBg-200 text-slate-700 font-bold text-sm transition">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="text-lg font-extrabold text-oxford-900">Bulk Flashcards (JSON)</h3>
+                <button id="load-fc-json-template-btn" type="button" class="text-xs font-bold text-oxford-700 hover:underline">Insert Blank JSON</button>
+              </div>
+              <p class="text-xs text-slate-500 mb-3">Upload multiple flashcards at once using JSON format.</p>
+              <textarea id="bulk-fc-json-textarea" rows="9" placeholder='[{"course":"","topic":"","front":"","back":""}]'
+                class="w-full px-3.5 py-3 rounded-xl bg-oxford-950 text-gold-300 font-mono text-xs focus:outline-none"></textarea>
+            </div>
+            <button id="process-bulk-fc-btn" type="button" class="w-full py-3 rounded-xl gold-accent-shimmer text-oxford-950 font-extrabold text-sm hover:brightness-105 transition shadow mt-4">
+              Import JSON Flashcards
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h4 class="text-base font-extrabold text-oxford-900">Uploaded Flashcards (Edit or Delete)</h4>
+            <input id="admin-fc-search" type="text" placeholder="Filter flashcards..."
+              class="px-3.5 py-2 rounded-xl bg-slateBg-50 border border-slate-300 text-xs font-medium focus:outline-none focus:border-gold-500 w-full sm:w-64" />
+          </div>
+          <div id="admin-flashcards-list" class="space-y-3 max-h-[420px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 4: TEXTBOOK / GOOGLE DRIVE LINK MANAGER -->
+      <div id="atab-textbooks" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow h-fit">
+          <h3 id="tb-form-title" class="text-lg font-extrabold text-oxford-900 mb-1">Add Textbook / PDF Drive Link</h3>
+          <p class="text-xs text-slate-500 mb-5">Enter or edit the course code, textbook/PDF title, and its Google Drive link.</p>
+
+          <form id="admin-tb-form" class="space-y-4">
+            <input id="edit-tb-id" type="hidden" value="" />
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Subject / Course Code</label>
+              <input id="tb-input-course" type="text" placeholder="Course code" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-bold uppercase" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Topic / Textbook PDF Name</label>
+              <input id="tb-input-title" type="text" placeholder="Textbook or PDF title" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Google Drive Link</label>
+              <input id="tb-input-link" type="url" placeholder="https://drive.google.com/..." required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg-50 border border-slate-300 text-sm" />
+            </div>
+            <div class="flex gap-2">
+              <button id="tb-submit-btn" type="submit" class="flex-1 py-3 rounded-xl bg-oxford-900 hover:bg-oxford-800 text-gold-400 font-bold text-sm transition shadow">
+                Publish Textbook Link
+              </button>
+              <button id="cancel-edit-tb-btn" type="button" class="hidden px-4 py-3 rounded-xl bg-slateBg-100 hover:bg-slateBg-200 text-slate-700 font-bold text-sm transition">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-slateBg-200 card-shadow">
+          <h3 class="text-lg font-extrabold text-oxford-900 mb-4">Published Textbooks &amp; PDFs</h3>
+          <div id="admin-textbooks-list" class="space-y-3 max-h-[440px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 5: STORAGE & GLOBAL HISTORY WIPE -->
+      <div id="atab-maintenance" class="hidden">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slateBg-200 card-shadow max-w-2xl">
+          <h3 class="text-xl font-extrabold text-oxford-900 mb-1">Storage &amp; Database Maintenance</h3>
+          <p class="text-sm text-slate-500 mb-6">Clear saved student mock exam history records across Firestore when needed. Individual student scores are never displayed.</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 text-center">
+              <div class="text-xs font-bold text-slate-500">Questions</div>
+              <div id="stat-q-count" class="text-2xl font-extrabold text-oxford-900 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 text-center">
+              <div class="text-xs font-bold text-slate-500">Flashcards</div>
+              <div id="stat-fc-count" class="text-2xl font-extrabold text-oxford-900 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 text-center">
+              <div class="text-xs font-bold text-slate-500">History Records</div>
+              <div id="stat-hist-count" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+            </div>
+          </div>
+
+          <button id="admin-wipe-history-btn" type="button"
+            class="px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition shadow-md flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <span>Clear All Student History</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-oxford-950 text-slate-400 border-t border-oxford-800 py-5 px-4 text-center text-xs">
+    <p class="font-crest text-gold-400 font-bold tracking-wider">AURELIUS CLASS OF 2032 • MEDICINE &amp; SURGERY, DELSU</p>
+    <p class="mt-1 text-[11px] text-slate-500">Delta State University, Abraka • Academic Excellence &amp; Clinical Readiness</p>
+    <!-- Paste inside your existing <footer> or right above </body> -->
+<div class="aurelius-exec-section">
+  <details class="exec-accordion" open>
+    <summary class="exec-header">
+      <span>Class Executive Council</span>
+      <span class="exec-toggle-icon">▼</span>
+    </summary>
+    
+    <div class="exec-grid">
+      <div class="exec-card">
+        <span class="exec-role">Coordinator</span>
+        <span class="exec-name">Destiny</span>
+      </div>
+      <div class="exec-card">
+        <span class="exec-role">Assistant Coordinator</span>
+        <span class="exec-name">Abraham</span>
+      </div>
+
+      <div class="exec-card">
+        <span class="exec-role">General Secretary</span>
+        <span class="exec-name">TBA</span>
+      </div>
+      <div class="exec-card">
+        <span class="exec-role">Assistant General Secretary</span>
+        <span class="exec-name">TBA</span>
+      </div>
+
+      <div class="exec-card">
+        <span class="exec-role">Academic Coordinator</span>
+        <span class="exec-name">Matthew</span>
+      </div>
+      <div class="exec-card">
+        <span class="exec-role">Assistant Academic Coordinator</span>
+        <span class="exec-name">TBA</span>
+      </div>
+
+      <div class="exec-card">
+        <span class="exec-role">Financial Secretary</span>
+        <span class="exec-name">TBA</span>
+      </div>
+
+      <div class="exec-card">
+        <span class="exec-role">Director of Social</span>
+        <span class="exec-name">TBA</span>
+      </div>
+      <div class="exec-card">
+        <span class="exec-role">Assistant Director of Social</span>
+        <span class="exec-name">TBA</span>
+      </div>
+
+      <div class="exec-card">
+        <span class="exec-role">Director of Sports</span>
+        <span class="exec-name">TBA</span>
+      </div>
+      <div class="exec-card">
+        <span class="exec-role">Assistant Director of Sports</span>
+        <span class="exec-name">TBA</span>
+      </div>
+
+      <div class="exec-card">
+        <span class="exec-role">Public Relation Officer</span>
+        <span class="exec-name">TBA</span>
+      </div>
+      <div class="exec-card">
+        <span class="exec-role">Assistant Public Relation Officer</span>
+        <span class="exec-name">TBA</span>
+      </div>
+
+      <div class="exec-card">
+        <span class="exec-role">Graphic Designer</span>
+        <span class="exec-name">TBA</span>
+      </div>
+      <div class="exec-card">
+        <span class="exec-role">Assistant Graphic Designer</span>
+        <span class="exec-name">TBA</span>
+      </div>
+    </div>
+  </details>
+</div>
+
+<style>
+  .aurelius-exec-section {
+    width: 100%;
+    max-width: 1000px;
+    margin: 1.5rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: left;
+  }
+
+  .exec-header {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-color, var(--primary-color, #d4af37));
+    padding: 0.5rem 0;
+    user-select: none;
+  }
+
+  .exec-header::-webkit-details-marker {
+    display: none;
+  }
+
+  .exec-accordion[open] .exec-toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  .exec-toggle-icon {
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+  }
+
+  .exec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .exec-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .exec-role {
+    font-size: 0.75rem;
+    opacity: 0.75;
+    line-height: 1.2;
+  }
+
+  .exec-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 480px) {
+    .exec-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .exec-card {
+      padding: 0.55rem 0.65rem;
+    }
+  }
+</style>
+  </footer>
+
+  <!-- ==================== FIREBASE FIRESTORE APPLICATION LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC-wQqaikRb1xx_iC9_AzOXR6usDmEveus",
+      authDomain: "aurelius-mbbs-2032.firebaseapp.com",
+      projectId: "aurelius-mbbs-2032",
+      storageBucket: "aurelius-mbbs-2032.firebasestorage.app",
+      messagingSenderId: "1002521621700",
+      appId: "1:1002521621700:web:9a8a3bdd439fdb49c40591"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const ADMIN_SECRET = 'Aurelius 519';
+    const LOGO_URL = 'https://img.pixelvault.dev/playground/tmp_94wx5a06oh0y.jpg';
+
+    const SEED_DATA = {
+      customLogoDataUrl: LOGO_URL,
+      students: [
+        { id: 'stu-1', name: 'Adebayo Oluwaseun Emmanuel', matric: 'MED/25/001' },
+        { id: 'stu-2', name: 'Okonkwo Chisom Grace', matric: 'MED/25/002' },
+        { id: 'stu-3', name: 'Efeoghene Oghenetega Daniel', matric: 'DEL/MED/001' }
+      ],
+      questions: [
+        {
+          id: 'q-1',
+          course: 'PHY 101',
+          topic: 'Mechanics & Motion',
+          question: 'A projectile is launched at an angle of 30° to the horizontal with an initial velocity of 40 m/s. Taking g = 10 m/s², what is the maximum height reached?',
+          options: { A: '10 m', B: '20 m', C: '40 m', D: '80 m' },
+          answer: 'B',
+          explanation: 'Maximum height H = (u² sin²θ) / (2g) = (1600 × 0.25) / 20 = 400 / 20 = 20 m.'
+        },
+        {
+          id: 'q-2',
+          course: 'PHY 101',
+          topic: 'Mechanics & Motion',
+          question: 'Which of the following physical quantities has the same dimensional formula as impulse?',
+          options: { A: 'Work', B: 'Power', C: 'Linear Momentum', D: 'Surface Tension' },
+          answer: 'C',
+          explanation: 'Impulse (F·Δt) and linear momentum (m·v) both share the dimensions [MLT⁻¹].'
+        },
+        {
+          id: 'q-3',
+          course: 'PHY 101',
+          topic: 'Waves & Optics',
+          question: 'In a healthy human eye, accommodation for near vision is achieved primarily by:',
+          options: {
+            A: 'Flattening of the cornea',
+            B: 'Contraction of the ciliary muscles increasing lens curvature',
+            C: 'Relaxation of the ciliary muscles',
+            D: 'Dilation of the pupil'
+          },
+          answer: 'B',
+          explanation: 'Contraction of the ciliary muscle relaxes tension on the suspensory ligaments, allowing the crystalline lens to become more convex.'
+        },
+        {
+          id: 'q-4',
+          course: 'CHM 101',
+          topic: 'Atomic Structure & Bonding',
+          question: 'What is the hybridization of the central carbon atom in ethyne (C₂H₂)?',
+          options: { A: 'sp³', B: 'sp²', C: 'sp', D: 'dsp²' },
+          answer: 'C',
+          explanation: 'Each carbon in ethyne forms two sigma bonds and two pi bonds, corresponding to linear sp hybridization.'
+        },
+        {
+          id: 'q-5',
+          course: 'CHM 101',
+          topic: 'Chemical Equilibrium & pH',
+          question: 'The bicarbonate buffer system in human blood maintains arterial pH near 7.40 primarily through the equilibrium between H₂CO₃ and:',
+          options: { A: 'CO₃²⁻', B: 'HCO₃⁻', C: 'OH⁻', D: 'NH₄⁺' },
+          answer: 'B',
+          explanation: 'Carbonic acid (H₂CO₃) and bicarbonate ion (HCO₃⁻) form the primary extracellular physiological buffer.'
+        },
+        {
+          id: 'q-6',
+          course: 'BIO 101',
+          topic: 'Cell Biology & Organelles',
+          question: 'Which organelle is responsible for the synthesis of phospholipids and detoxification of drugs in hepatocytes?',
+          options: {
+            A: 'Rough Endoplasmic Reticulum',
+            B: 'Smooth Endoplasmic Reticulum',
+            C: 'Golgi Apparatus',
+            D: 'Peroxisome'
+          },
+          answer: 'B',
+          explanation: 'Smooth ER houses cytochrome P450 enzymes in liver hepatocytes for xenobiotic detoxification and lipid biosynthesis.'
+        },
+        {
+          id: 'q-7',
+          course: 'BIO 101',
+          topic: 'Genetics & Molecular Biology',
+          question: 'During DNA replication, Okazaki fragments on the lagging strand are covalently joined together by:',
+          options: { A: 'DNA Helicase', B: 'DNA Polymerase I', C: 'DNA Ligase', D: 'RNA Primase' },
+          answer: 'C',
+          explanation: 'DNA Ligase catalyzes the formation of phosphodiester bonds sealing nicks between adjacent Okazaki fragments.'
+        }
+      ],
+      flashcards: [
+        {
+          id: 'fc-1',
+          course: 'BIO 101',
+          topic: 'Cell Biology & Organelles',
+          front: 'Mitochondrial Chemiosmosis',
+          back: 'The movement of protons (H⁺) across the inner mitochondrial membrane down their electrochemical gradient through ATP synthase to drive ATP phosphorylation.'
+        },
+        {
+          id: 'fc-2',
+          course: 'BIO 101',
+          topic: 'Cell Biology & Organelles',
+          front: 'Lysosomal Acid Hydrolases',
+          back: 'Hydrolytic enzymes active at acidic pH (~4.8) maintained by membrane V-type H⁺-ATPase proton pumps; responsible for intracellular autophagy.'
+        },
+        {
+          id: 'fc-3',
+          course: 'PHY 101',
+          topic: 'Waves & Optics',
+          front: 'Snell’s Law of Refraction',
+          back: 'n₁ sin(θ₁) = n₂ sin(θ₂). Relates the angles of incidence and refraction to the refractive indices of the two optical media.'
+        },
+        {
+          id: 'fc-4',
+          course: 'CHM 101',
+          topic: 'Chemical Equilibrium & pH',
+          front: 'Henderson–Hasselbalch Equation',
+          back: 'pH = pKa + log₁₀([A⁻] / [HA]). Used clinically to evaluate acid-base balance in the blood bicarbonate buffer system.'
+        }
+      ],
+      textbooks: [
+        {
+          id: 'tb-1',
+          course: 'BIO 101',
+          title: 'Campbell Biology (12th Edition) — Cell Structure & Genetics PDF',
+          link: 'https://drive.google.com'
+        },
+        {
+          id: 'tb-2',
+          course: 'CHM 101',
+          title: 'General & Medical Chemistry Lecture Compendium — DELSU',
+          link: 'https://drive.google.com'
+        },
+        {
+          id: 'tb-3',
+          course: 'PHY 101',
+          title: 'University Physics with Modern Physics (Mechanics & Optics)',
+          link: 'https://drive.google.com'
+        }
+      ]
+    };
+
+    let state = {
+      customLogoDataUrl: LOGO_URL,
+      students: [],
+      questions: [],
+      flashcards: [],
+      textbooks: [],
+      history: []
+    };
+
+    let currentUser = null;
+    let isAdmin = false;
+
+    let activeExam = {
+      questions: [],
+      answers: {},
+      filterCourse: 'ALL',
+      remainingSeconds: 0,
+      timerInterval: null,
+      coursesSelected: []
+    };
+
+    let resultReturnTarget = 'cbt';
+    let selectedCourseTopics = {};
+    let expandedCourses = {};
+    let activeFlashcardCourse = null;
+    let activeTextbookFilter = 'ALL';
+    let calcExpression = '';
+
+    function setCloudSyncStatus(status, text) {
+      const dot = document.getElementById('cloud-sync-dot');
+      const label = document.getElementById('cloud-sync-text');
+      if (!dot || !label) return;
+      label.textContent = text;
+      dot.className = 'w-2 h-2 rounded-full ' + (
+        status === 'live' ? 'bg-emerald-400' :
+        status === 'error' ? 'bg-red-400' : 'bg-amber-400 animate-pulse'
+      );
+    }
+
+    function showToast(message, type = 'success') {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-900 border-red-500 text-white'
+        : type === 'warning'
+          ? 'bg-amber-900 border-amber-400 text-white'
+          : 'bg-oxford-900 border-gold-500 text-white';
+
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 ${colors}`;
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-400' : 'bg-gold-400'} shrink-0"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    function showConfirm(title, desc, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('confirm-cancel');
+      const okBtn = document.getElementById('confirm-proceed');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        cancelBtn.onclick = null;
+        okBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = async () => {
+        cleanup();
+        await onConfirm();
+      };
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    async function seedInitialFirestoreIfEmpty() {
+      const settingsRef = doc(db, 'portalSettings', 'main');
+      const settingsSnap = await getDoc(settingsRef);
+
+      if (!settingsSnap.exists()) {
+        await setDoc(settingsRef, { customLogoDataUrl: SEED_DATA.customLogoDataUrl, initialized: true });
+      }
+
+      const [stuSnap, qSnap, fcSnap, tbSnap] = await Promise.all([
+        getDocs(collection(db, 'students')),
+        getDocs(collection(db, 'questions')),
+        getDocs(collection(db, 'flashcards')),
+        getDocs(collection(db, 'textbooks'))
+      ]);
+
+      const batch = writeBatch(db);
+      let hasBatchOps = false;
+
+      if (stuSnap.empty && !settingsSnap.exists()) {
+        SEED_DATA.students.forEach(s => {
+          batch.set(doc(db, 'students', s.id), { name: s.name, matric: s.matric });
+          hasBatchOps = true;
+        });
+      }
+      if (qSnap.empty && !settingsSnap.exists()) {
+        SEED_DATA.questions.forEach(q => {
+          batch.set(doc(db, 'questions', q.id), {
+            course: q.course,
+            topic: q.topic,
+            question: q.question,
+            options: q.options,
+            answer: q.answer,
+            explanation: q.explanation
+          });
+          hasBatchOps = true;
+        });
+      }
+      if (fcSnap.empty && !settingsSnap.exists()) {
+        SEED_DATA.flashcards.forEach(f => {
+          batch.set(doc(db, 'flashcards', f.id), {
+            course: f.course,
+            topic: f.topic,
+            front: f.front,
+            back: f.back
+          });
+          hasBatchOps = true;
+        });
+      }
+      if (tbSnap.empty && !settingsSnap.exists()) {
+        SEED_DATA.textbooks.forEach(t => {
+          batch.set(doc(db, 'textbooks', t.id), {
+            course: t.course,
+            title: t.title,
+            link: t.link
+          });
+          hasBatchOps = true;
+        });
+      }
+
+      if (hasBatchOps) {
+        await batch.commit();
+      }
+    }
+
+    async function refreshAllFirestoreData() {
+      setCloudSyncStatus('syncing', 'Syncing...');
+      try {
+        await seedInitialFirestoreIfEmpty();
+
+        const [settingsSnap, stuSnap, qSnap, fcSnap, tbSnap, histSnap] = await Promise.all([
+          getDoc(doc(db, 'portalSettings', 'main')),
+          getDocs(collection(db, 'students')),
+          getDocs(collection(db, 'questions')),
+          getDocs(collection(db, 'flashcards')),
+          getDocs(collection(db, 'textbooks')),
+          getDocs(collection(db, 'history'))
+        ]);
+
+        state.customLogoDataUrl = (settingsSnap.exists() && settingsSnap.data().customLogoDataUrl) || LOGO_URL;
+        state.students = stuSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.questions = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.flashcards = fcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.textbooks = tbSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.history = histSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        renderEmblems();
+        renderDemoMatricChips();
+        setCloudSyncStatus('live', 'Firestore Live');
+      } catch (err) {
+        console.error('Firestore load error:', err);
+        setCloudSyncStatus('error', 'Firestore Error');
+        showToast('Unable to sync with Firestore. Check your connection or Firestore rules.', 'error');
+      }
+    }
+
+    function renderEmblems() {
+      const logoSrc = state.customLogoDataUrl || LOGO_URL;
+      const html = `<img src="${escapeHtml(logoSrc)}" alt="Aurelius Class Logo" class="w-full h-full object-contain" />`;
+
+      ['header-emblem-container', 'login-emblem-container', 'admin-emblem-preview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+    }
+
+    function switchView(viewName) {
+      ['view-login', 'view-student', 'view-admin'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      const navStudent = document.getElementById('nav-student-badge');
+      const navAdmin = document.getElementById('nav-admin-badge');
+      const openAdminBtn = document.getElementById('open-admin-btn');
+
+      if (viewName === 'login') {
+        navStudent.classList.add('hidden');
+        navStudent.classList.remove('flex');
+        navAdmin.classList.add('hidden');
+        navAdmin.classList.remove('flex');
+        openAdminBtn.classList.remove('hidden');
+        renderDemoMatricChips();
+      } else if (viewName === 'student') {
+        navStudent.classList.remove('hidden');
+        navStudent.classList.add('flex');
+        navAdmin.classList.add('hidden');
+        navAdmin.classList.remove('flex');
+        openAdminBtn.classList.remove('hidden');
+      } else if (viewName === 'admin') {
+        navStudent.classList.add('hidden');
+        navStudent.classList.remove('flex');
+        navAdmin.classList.remove('hidden');
+        navAdmin.classList.add('flex');
+        openAdminBtn.classList.add('hidden');
+      }
+    }
+
+    function renderDemoMatricChips() {
+      const container = document.getElementById('demo-matric-chips');
+      if (!container) return;
+      if (state.students.length === 0) {
+        container.innerHTML = `<span class="text-xs text-slate-400">No students registered yet.</span>`;
+        return;
+      }
+      container.innerHTML = state.students.slice(0, 4).map(s => `
+        <button type="button" data-matric="${escapeHtml(s.matric)}"
+          class="demo-matric-chip px-3 py-1.5 rounded-xl bg-white hover:bg-gold-500/20 border border-slateBg-200 hover:border-gold-500 text-xs font-bold text-oxford-900 transition">
+          ${escapeHtml(s.matric)} <span class="font-normal text-slate-500">(${escapeHtml(s.name.split(' ')[0])})</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.demo-matric-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('matric-input').value = btn.dataset.matric;
+          document.getElementById('student-login-form').dispatchEvent(new Event('submit'));
+        });
+      });
+    }
+
+    document.getElementById('student-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await refreshAllFirestoreData();
+      const input = document.getElementById('matric-input').value.trim().toUpperCase();
+      const errorBox = document.getElementById('login-error-box');
+      const found = state.students.find(s => (s.matric || '').trim().toUpperCase() === input);
+
+      if (!found) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      errorBox.classList.add('hidden');
+      currentUser = found;
+      isAdmin = false;
+
+      const initials = found.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+      document.getElementById('nav-student-initials').textContent = initials || 'AC';
+      document.getElementById('nav-student-name').textContent = found.name;
+      document.getElementById('nav-student-matric').textContent = found.matric;
+      document.getElementById('banner-student-name').textContent = found.name;
+      document.getElementById('banner-student-matric').textContent = `• ${found.matric} • Medicine & Surgery`;
+
+      initStudentPortal();
+      switchView('student');
+      showToast(`Welcome, ${found.name.split(' ')[0]}!`);
+    });
+
+    document.getElementById('student-logout-btn').addEventListener('click', () => {
+      if (activeExam.timerInterval) {
+        showConfirm('Leave Active Exam?', 'You have an ongoing CBT examination. Logging out will forfeit this session.', () => {
+          clearInterval(activeExam.timerInterval);
+          activeExam.timerInterval = null;
+          currentUser = null;
+          document.getElementById('matric-input').value = '';
+          switchView('login');
+        });
+      } else {
+        currentUser = null;
+        document.getElementById('matric-input').value = '';
+        switchView('login');
+      }
+    });
+
+    document.getElementById('open-admin-btn').addEventListener('click', () => {
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('admin-error-msg').classList.add('hidden');
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('admin-pass-input').focus(), 80);
+    });
+
+    document.getElementById('close-admin-modal').addEventListener('click', () => {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('admin-pass-input').value;
+      if (entered === ADMIN_SECRET) {
+        const modal = document.getElementById('admin-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        isAdmin = true;
+        if (activeExam.timerInterval) {
+          clearInterval(activeExam.timerInterval);
+          activeExam.timerInterval = null;
+        }
+        await refreshAllFirestoreData();
+        initAdminPortal();
+        switchView('admin');
+        showToast('Admin session unlocked.');
+      } else {
+        document.getElementById('admin-error-msg').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('admin-exit-btn').addEventListener('click', async () => {
+      isAdmin = false;
+      await refreshAllFirestoreData();
+      if (currentUser) {
+        initStudentPortal();
+        switchView('student');
+      } else {
+        switchView('login');
+      }
+    });
+
+    function initStudentPortal() {
+      const structure = getCourseTopicMap(state.questions);
+      selectedCourseTopics = {};
+      expandedCourses = {};
+      Object.keys(structure).forEach(course => {
+        selectedCourseTopics[course] = new Set(structure[course]);
+        expandedCourses[course] = false;
+      });
+
+      setStudentTab('cbt');
+      renderCbtCourseTopicSetup();
+      renderFlashcardsSection();
+      renderTextbooksSection();
+      renderStudentHistory();
+    }
+
+    function getCourseTopicMap(items) {
+      const map = {};
+      items.forEach(item => {
+        const c = (item.course || 'GENERAL').trim().toUpperCase();
+        const t = (item.topic || 'General Topic').trim();
+        if (!map[c]) map[c] = new Set();
+        map[c].add(t);
+      });
+      const result = {};
+      Object.keys(map).sort().forEach(c => {
+        result[c] = Array.from(map[c]).sort();
+      });
+      return result;
+    }
+
+    function setStudentTab(tabName) {
+      document.getElementById('student-portal-chrome').classList.remove('hidden');
+      ['stab-cbt', 'stab-exam-active', 'stab-exam-result', 'stab-flashcards', 'stab-textbooks', 'stab-history'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(`stab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.student-tab-btn').forEach(btn => {
+        if (btn.dataset.stab === tabName) {
+          btn.className = 'student-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-oxford-900 text-gold-400 shadow-xs';
+        } else {
+          btn.className = 'student-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-white';
+        }
+      });
+    }
+
+    document.querySelectorAll('.student-tab-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = btn.dataset.stab;
+        await refreshAllFirestoreData();
+        if (target === 'cbt') {
+          const structure = getCourseTopicMap(state.questions);
+          Object.keys(structure).forEach(c => {
+            if (!selectedCourseTopics[c]) selectedCourseTopics[c] = new Set(structure[c]);
+          });
+          renderCbtCourseTopicSetup();
+        }
+        if (target === 'flashcards') renderFlashcardsSection();
+        if (target === 'textbooks') renderTextbooksSection();
+        if (target === 'history') renderStudentHistory();
+        setStudentTab(target);
+      });
+    });
+
+    function renderCbtCourseTopicSetup() {
+      const container = document.getElementById('cbt-course-topic-list');
+      const structure = getCourseTopicMap(state.questions);
+      const courses = Object.keys(structure);
+
+      if (courses.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center rounded-2xl bg-slateBg-50 border border-dashed border-slate-300 text-xs text-slate-500">No questions uploaded yet. Ask Admin to upload questions.</div>`;
+        updatePoolCount();
+        return;
+      }
+
+      container.innerHTML = courses.map(course => {
+        const allTopics = structure[course];
+        const chosenSet = selectedCourseTopics[course] || new Set();
+        const isCourseChecked = chosenSet.size > 0;
+        const isExpanded = !!expandedCourses[course];
+        const courseQCount = state.questions.filter(q => q.course.trim().toUpperCase() === course && chosenSet.has(q.topic.trim())).length;
+
+        return `
+          <div class="rounded-2xl border ${isCourseChecked ? 'border-oxford-600/40 bg-slateBg-50' : 'border-slateBg-200 bg-white'} overflow-hidden transition">
+            <div class="p-3 flex items-center justify-between gap-2">
+              <label class="flex items-center gap-2.5 cursor-pointer select-none flex-1 min-w-0">
+                <input type="checkbox" data-course="${escapeHtml(course)}" ${isCourseChecked ? 'checked' : ''}
+                  class="cbt-course-checkbox w-4 h-4 rounded accent-oxford-900 cursor-pointer shrink-0" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-extrabold text-xs sm:text-sm text-oxford-900 truncate">${escapeHtml(course)}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-oxford-900 text-gold-400 shrink-0">${courseQCount} Qs</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">${chosenSet.size}/${allTopics.length} topics</p>
+                </div>
+              </label>
+
+              <button type="button" data-toggle-course="${escapeHtml(course)}"
+                class="toggle-topics-btn px-2.5 py-1 rounded-lg bg-white border border-slateBg-200 hover:border-gold-500 text-[11px] font-bold text-oxford-900 transition shrink-0">
+                ${isExpanded ? 'Hide' : 'Topics'}
+              </button>
+            </div>
+
+            <div class="${isExpanded ? 'block' : 'hidden'} px-3 pb-3 pt-2 border-t border-slateBg-200 bg-white">
+              <div class="flex flex-wrap gap-1.5">
+                ${allTopics.map(topic => {
+                  const checked = chosenSet.has(topic);
+                  const tCount = state.questions.filter(q => q.course.trim().toUpperCase() === course && q.topic.trim() === topic).length;
+                  return `
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer transition ${checked ? 'bg-oxford-900 text-white border-oxford-900' : 'bg-slateBg-50 text-slate-600 border-slateBg-200 hover:bg-slateBg-100'}">
+                      <input type="checkbox" data-course="${escapeHtml(course)}" data-topic="${escapeHtml(topic)}" ${checked ? 'checked' : ''}
+                        class="cbt-topic-checkbox accent-gold-500 rounded" />
+                      <span>${escapeHtml(topic)} (${tCount})</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cbt-course-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const c = cb.dataset.course;
+          selectedCourseTopics[c] = cb.checked ? new Set(structure[c]) : new Set();
+          renderCbtCourseTopicSetup();
+        });
+      });
+
+      container.querySelectorAll('.toggle-topics-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.dataset.toggleCourse;
+          expandedCourses[c] = !expandedCourses[c];
+          renderCbtCourseTopicSetup();
+        });
+      });
+
+      container.querySelectorAll('.cbt-topic-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const c = cb.dataset.course;
+          const t = cb.dataset.topic;
+          if (!selectedCourseTopics[c]) selectedCourseTopics[c] = new Set();
+          if (cb.checked) selectedCourseTopics[c].add(t);
+          else selectedCourseTopics[c].delete(t);
+          renderCbtCourseTopicSetup();
+        });
+      });
+
+      updatePoolCount();
+    }
+
+    function getFilteredQuestionPool() {
+      return state.questions.filter(q => {
+        const c = q.course.trim().toUpperCase();
+        const t = q.topic.trim();
+        return selectedCourseTopics[c] && selectedCourseTopics[c].has(t);
+      });
+    }
+
+    function updatePoolCount() {
+      const pool = getFilteredQuestionPool();
+      document.getElementById('pool-count-badge').textContent = `${pool.length} Question${pool.length === 1 ? '' : 's'}`;
+      const numInput = document.getElementById('cbt-num-questions');
+      if (pool.length > 0 && Number(numInput.value) > pool.length) {
+        numInput.value = pool.length;
+      }
+    }
+
+    document.getElementById('select-all-courses-btn').addEventListener('click', () => {
+      const structure = getCourseTopicMap(state.questions);
+      Object.keys(structure).forEach(c => {
+        selectedCourseTopics[c] = new Set(structure[c]);
+      });
+      renderCbtCourseTopicSetup();
+    });
+
+    document.getElementById('clear-all-courses-btn').addEventListener('click', () => {
+      Object.keys(selectedCourseTopics).forEach(c => {
+        selectedCourseTopics[c] = new Set();
+      });
+      renderCbtCourseTopicSetup();
+    });
+
+    document.getElementById('start-cbt-btn').addEventListener('click', () => {
+      const pool = getFilteredQuestionPool();
+      if (pool.length === 0) {
+        showToast('Please select at least one course and topic with available questions.', 'error');
+        return;
+      }
+
+      let requestedCount = parseInt(document.getElementById('cbt-num-questions').value, 10);
+      let durationMins = parseInt(document.getElementById('cbt-duration-mins').value, 10);
+
+      if (isNaN(requestedCount) || requestedCount < 1) {
+        showToast('Enter a valid number of questions.', 'error');
+        return;
+      }
+      if (isNaN(durationMins) || durationMins < 1) {
+        showToast('Enter a valid duration in minutes.', 'error');
+        return;
+      }
+      if (requestedCount > pool.length) {
+        requestedCount = pool.length;
+        showToast(`Adjusted question count to maximum available (${pool.length}).`, 'warning');
+      }
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, requestedCount);
+      shuffled.sort((a, b) => a.course.localeCompare(b.course));
+      const uniqueCourses = Array.from(new Set(shuffled.map(q => q.course.trim().toUpperCase())));
+
+      activeExam = {
+        questions: shuffled,
+        answers: {},
+        filterCourse: 'ALL',
+        remainingSeconds: durationMins * 60,
+        timerInterval: null,
+        coursesSelected: uniqueCourses
+      };
+
+      ['stab-cbt', 'stab-exam-result', 'stab-flashcards', 'stab-textbooks', 'stab-history'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('student-portal-chrome').classList.add('hidden');
+      document.getElementById('stab-exam-active').classList.remove('hidden');
+
+      renderExamFilterPills();
+      renderExamQuestions();
+      updateExamProgressCounters();
+      startExamTimer();
+    });
+
+    function renderExamFilterPills() {
+      const container = document.getElementById('exam-course-filter-pills');
+      const courses = ['ALL', ...activeExam.coursesSelected];
+
+      container.innerHTML = courses.map(c => {
+        const isActive = activeExam.filterCourse === c;
+        const label = c === 'ALL'
+          ? `All Questions (${activeExam.questions.length})`
+          : `${c} (${activeExam.questions.filter(q => q.course.trim().toUpperCase() === c).length})`;
+
+        return `
+          <button type="button" data-filter-course="${escapeHtml(c)}"
+            class="exam-course-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${isActive ? 'bg-gold-500 text-oxford-950 shadow' : 'bg-oxford-800 text-slate-300 hover:bg-oxford-700 hover:text-white'}">
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.exam-course-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeExam.filterCourse = btn.dataset.filterCourse;
+          renderExamFilterPills();
+          renderExamQuestions();
+        });
+      });
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById('exam-questions-container');
+      const filtered = activeExam.filterCourse === 'ALL'
+        ? activeExam.questions
+        : activeExam.questions.filter(q => q.course.trim().toUpperCase() === activeExam.filterCourse);
+
+      container.innerHTML = filtered.map((q) => {
+        const globalIndex = activeExam.questions.findIndex(item => item.id === q.id) + 1;
+        const chosen = activeExam.answers[q.id] || null;
+
+        return `
+          <div class="bg-white rounded-3xl p-5 sm:p-7 border ${chosen ? 'border-emerald-400' : 'border-slateBg-200'} card-shadow transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-oxford-900 text-gold-400 text-xs font-extrabold">Q${globalIndex}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slateBg-100 text-oxford-900 text-xs font-bold">${escapeHtml(q.course)}</span>
+                <span class="text-xs font-medium text-slate-500">• ${escapeHtml(q.topic)}</span>
+              </div>
+              <span class="text-[11px] font-bold ${chosen ? 'text-emerald-600' : 'text-amber-600'}">
+                ${chosen ? `Selected: Option ${chosen}` : 'Unanswered'}
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-oxford-900 leading-relaxed mb-4">${escapeHtml(q.question)}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${['A', 'B', 'C', 'D'].map(optKey => {
+                const isSelected = chosen === optKey;
+                return `
+                  <button type="button" data-qid="${escapeHtml(q.id)}" data-opt="${optKey}"
+                    class="exam-opt-btn text-left p-3.5 rounded-2xl border text-xs sm:text-sm font-medium transition flex items-start gap-3 ${isSelected
+                      ? 'bg-oxford-900 text-white border-oxford-900 shadow-md'
+                      : 'bg-slateBg-50 hover:bg-gold-100/60 text-slate-800 border-slateBg-200 hover:border-gold-500'}">
+                    <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${isSelected ? 'bg-gold-500 text-oxford-950' : 'bg-white border border-slate-300 text-oxford-900'}">
+                      ${optKey}
+                    </span>
+                    <span class="pt-0.5 leading-snug">${escapeHtml(q.options[optKey])}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.exam-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeExam.answers[btn.dataset.qid] = btn.dataset.opt;
+          renderExamQuestions();
+          updateExamProgressCounters();
+        });
+      });
+    }
+
+    function updateExamProgressCounters() {
+      const total = activeExam.questions.length;
+      const answered = Object.keys(activeExam.answers).length;
+      const unanswered = total - answered;
+      document.getElementById('exam-answered-count').textContent = answered;
+      document.getElementById('exam-unanswered-count').textContent = unanswered;
+    }
+
+    function startExamTimer() {
+      if (activeExam.timerInterval) clearInterval(activeExam.timerInterval);
+      updateTimerDisplay();
+
+      activeExam.timerInterval = setInterval(async () => {
+        activeExam.remainingSeconds -= 1;
+        updateTimerDisplay();
+
+        if (activeExam.remainingSeconds <= 0) {
+          clearInterval(activeExam.timerInterval);
+          activeExam.timerInterval = null;
+          showToast('Time elapsed! Submitting your examination automatically.', 'warning');
+          await finalizeAndGradeExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const secs = Math.max(0, activeExam.remainingSeconds);
+      const mins = Math.floor(secs / 60);
+      const rem = secs % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      const el = document.getElementById('exam-timer-display');
+      el.textContent = formatted;
+      if (secs <= 60) {
+        el.classList.add('text-red-400', 'animate-pulse');
+        el.classList.remove('text-gold-400');
+      } else {
+        el.classList.remove('text-red-400', 'animate-pulse');
+        el.classList.add('text-gold-400');
+      }
+    }
+
+    document.getElementById('submit-exam-btn').addEventListener('click', () => {
+      const unanswered = activeExam.questions.length - Object.keys(activeExam.answers).length;
+      const msg = unanswered > 0
+        ? `You still have ${unanswered} unanswered question${unanswered === 1 ? '' : 's'}. Do you want to submit now?`
+        : 'All questions answered! Submit your examination to view your score and corrections?';
+
+      showConfirm('Submit Examination?', msg, async () => {
+        if (activeExam.timerInterval) {
+          clearInterval(activeExam.timerInterval);
+          activeExam.timerInterval = null;
+        }
+        await finalizeAndGradeExam();
+      });
+    });
+
+    async function finalizeAndGradeExam() {
+      let score = 0;
+      const detailedItems = activeExam.questions.map(q => {
+        const picked = activeExam.answers[q.id] || null;
+        const isCorrect = picked === q.answer;
+        if (isCorrect) score += 1;
+        return {
+          question: q.question,
+          course: q.course,
+          topic: q.topic,
+          options: q.options,
+          picked,
+          correct: q.answer,
+          explanation: q.explanation
+        };
+      });
+
+      const total = activeExam.questions.length;
+      const percent = Math.round((score / total) * 100);
+      const histId = 'hist-' + Date.now();
+      const createdAt = Date.now();
+
+      const record = {
+        id: histId,
+        studentMatric: currentUser.matric,
+        date: new Date(createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+        createdAt,
+        courses: activeExam.coursesSelected,
+        score,
+        total,
+        percent,
+        items: detailedItems
+      };
+
+      try {
+        await setDoc(doc(db, 'history', histId), {
+          studentMatric: record.studentMatric,
+          date: record.date,
+          createdAt: record.createdAt,
+          courses: record.courses,
+          score: record.score,
+          total: record.total,
+          percent: record.percent,
+          items: record.items
+        });
+        state.history.unshift(record);
+      } catch (err) {
+        console.error('Save history error:', err);
+        showToast('Could not save result to Firestore. Showing summary now.', 'warning');
+      }
+
+      resultReturnTarget = 'cbt';
+      renderResultAndCorrections(record);
+    }
+
+    function renderResultAndCorrections(record) {
+      document.getElementById('student-portal-chrome').classList.remove('hidden');
+      ['stab-cbt', 'stab-exam-active', 'stab-flashcards', 'stab-textbooks', 'stab-history'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('stab-exam-result').classList.remove('hidden');
+
+      document.getElementById('back-from-result-label').textContent =
+        resultReturnTarget === 'history' ? 'Back to My History' : 'Back to Practice Setup';
+
+      document.getElementById('result-meta-text').textContent =
+        `Courses: ${record.courses.join(', ')} • ${record.date}`;
+      document.getElementById('result-score-fraction').textContent = `${record.score} / ${record.total}`;
+      document.getElementById('result-score-percent').textContent = `${record.percent}%`;
+
+      const list = document.getElementById('result-corrections-list');
+      list.innerHTML = record.items.map((item, idx) => {
+        const isCorrect = item.picked === item.correct;
+        return `
+          <div class="bg-white rounded-3xl p-5 sm:p-7 border ${isCorrect ? 'border-emerald-300' : 'border-red-300'} card-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-oxford-900 text-gold-400 text-xs font-extrabold">Q${idx + 1}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slateBg-100 text-oxford-900 text-xs font-bold">${escapeHtml(item.course)}</span>
+                <span class="text-xs text-slate-500">• ${escapeHtml(item.topic)}</span>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                ${isCorrect ? '✓ Correct' : item.picked ? '✕ Incorrect' : '• Unanswered'}
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base font-bold text-oxford-900 mb-4">${escapeHtml(item.question)}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-4">
+              ${['A', 'B', 'C', 'D'].map(optKey => {
+                const isRightOpt = optKey === item.correct;
+                const isPickedWrong = optKey === item.picked && !isRightOpt;
+                let style = 'bg-slateBg-50 border-slateBg-200 text-slate-700';
+                let badge = 'bg-white border-slate-300 text-slate-700';
+
+                if (isRightOpt) {
+                  style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+                  badge = 'bg-emerald-600 border-emerald-600 text-white';
+                } else if (isPickedWrong) {
+                  style = 'bg-red-50 border-red-400 text-red-950';
+                  badge = 'bg-red-600 border-red-600 text-white';
+                }
+
+                return `
+                  <div class="p-3 rounded-2xl border text-xs sm:text-sm flex items-start gap-2.5 ${style}">
+                    <span class="w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 ${badge}">${optKey}</span>
+                    <div class="flex-1 pt-0.5">
+                      <span>${escapeHtml(item.options[optKey])}</span>
+                      ${isRightOpt ? '<span class="block text-[10px] font-extrabold uppercase text-emerald-700 mt-0.5">Correct Answer</span>' : ''}
+                      ${isPickedWrong ? '<span class="block text-[10px] font-extrabold uppercase text-red-700 mt-0.5">Your Selection</span>' : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slateBg-50 border border-oxford-600/20 text-xs sm:text-sm text-oxford-900">
+              <span class="font-extrabold text-oxford-700 uppercase text-[11px] tracking-wider block mb-1">Correction &amp; Explanation:</span>
+              ${escapeHtml(item.explanation || 'Review standard departmental lecture notes for this topic.')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('back-from-result-btn').addEventListener('click', () => {
+      if (resultReturnTarget === 'history') {
+        renderStudentHistory();
+        setStudentTab('history');
+      } else {
+        renderCbtCourseTopicSetup();
+        setStudentTab('cbt');
+      }
+    });
+
+    document.getElementById('open-calc-btn').addEventListener('click', () => {
+      const modal = document.getElementById('calc-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('close-calc-btn').addEventListener('click', () => {
+      const modal = document.getElementById('calc-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.querySelectorAll('.calc-key').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        const exprEl = document.getElementById('calc-expr');
+        const outEl = document.getElementById('calc-out');
+
+        if (key === 'C') {
+          calcExpression = '';
+          exprEl.textContent = '';
+          outEl.textContent = '0';
+          return;
+        }
+
+        if (key === 'DEL') {
+          if (calcExpression.endsWith('sin(') || calcExpression.endsWith('cos(') || calcExpression.endsWith('tan(')) {
+            calcExpression = calcExpression.slice(0, -4);
+          } else if (calcExpression.endsWith('√(')) {
+            calcExpression = calcExpression.slice(0, -2);
+          } else {
+            calcExpression = calcExpression.slice(0, -1);
+          }
+          exprEl.textContent = calcExpression;
+          if (!calcExpression) outEl.textContent = '0';
+          return;
+        }
+
+        if (key === '=') {
+          if (!calcExpression) return;
+          try {
+            const openCount = (calcExpression.match(/\(/g) || []).length;
+            const closeCount = (calcExpression.match(/\)/g) || []).length;
+            const balanced = calcExpression + ')'.repeat(Math.max(0, openCount - closeCount));
+
+            let jsExpr = balanced
+              .replace(/√\(/g, 'Math.sqrt(')
+              .replace(/sin\(/g, '__sinDeg(')
+              .replace(/cos\(/g, '__cosDeg(')
+              .replace(/tan\(/g, '__tanDeg(');
+
+            if (!/^[0-9+\-/.()\s_a-zA-Z]+$/.test(jsExpr)) {
+              throw new Error('Invalid expression');
+            }
+
+            const evaluator = new Function(
+              '__sinDeg', '__cosDeg', '__tanDeg',
+              `"use strict"; return (${jsExpr});`
+            );
+
+            const result = evaluator(
+              deg => Math.sin((deg * Math.PI) / 180),
+              deg => Math.cos((deg * Math.PI) / 180),
+              deg => {
+                if (Math.abs(deg % 180) === 90) throw new Error('Undefined');
+                return Math.tan((deg * Math.PI) / 180);
+              }
+            );
+
+            if (!isFinite(result) || isNaN(result)) {
+              outEl.textContent = 'Math Error';
+            } else {
+              const rounded = Number(result.toFixed(8));
+              exprEl.textContent = balanced + ' =';
+              outEl.textContent = String(rounded);
+              calcExpression = String(rounded);
+            }
+          } catch (e) {
+            outEl.textContent = 'Error';
+          }
+          return;
+        }
+
+        calcExpression += key;
+        exprEl.textContent = calcExpression;
+      });
+    });
+
+    function renderFlashcardsSection() {
+      const structure = getCourseTopicMap(state.flashcards);
+      const courses = Object.keys(structure);
+      const pillsContainer = document.getElementById('fc-course-pills');
+      const topicGrid = document.getElementById('fc-topic-grid');
+
+      if (courses.length === 0) {
+        pillsContainer.innerHTML = `<span class="text-xs text-slate-400">No courses with flashcards yet.</span>`;
+        topicGrid.innerHTML = '';
+        return;
+      }
+
+      if (!activeFlashcardCourse || !structure[activeFlashcardCourse]) {
+        activeFlashcardCourse = courses[0];
+      }
+
+      pillsContainer.innerHTML = courses.map(c => {
+        const active = c === activeFlashcardCourse;
+        return `
+          <button type="button" data-fc-course="${escapeHtml(c)}"
+            class="fc-course-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${active
+              ? 'bg-oxford-900 text-gold-400 shadow border border-gold-500/40'
+              : 'bg-slateBg-100 hover:bg-slateBg-200 text-slate-700'}">
+            ${escapeHtml(c)}
+          </button>
+        `;
+      }).join('');
+
+      pillsContainer.querySelectorAll('.fc-course-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFlashcardCourse = btn.dataset.fcCourse;
+          renderFlashcardsSection();
+        });
+      });
+
+      const topics = structure[activeFlashcardCourse] || [];
+      topicGrid.innerHTML = topics.map(topic => {
+        const cards = state.flashcards.filter(
+          f => f.course.trim().toUpperCase() === activeFlashcardCourse && f.topic.trim() === topic
+        );
+        return `
+          <button type="button" data-fc-topic="${escapeHtml(topic)}"
+            class="open-fc-deck-btn text-left p-5 rounded-2xl bg-slateBg-50 hover:bg-oxford-900 group border border-slateBg-200 hover:border-gold-500 transition shadow-xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-gold-500/20 text-oxford-900 group-hover:bg-gold-500 group-hover:text-oxford-950 text-[11px] font-extrabold transition">
+                ${escapeHtml(activeFlashcardCourse)}
+              </span>
+              <span class="text-xs font-bold text-slate-400 group-hover:text-gold-300">
+                ${cards.length} Card${cards.length === 1 ? '' : 's'}
+              </span>
+            </div>
+            <h4 class="text-base font-extrabold text-oxford-900 group-hover:text-white transition">${escapeHtml(topic)}</h4>
+            <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1.5 flex items-center gap-1">
+              <span>Open scrollable study deck</span>
+              <span>→</span>
+            </p>
+          </button>
+        `;
+      }).join('');
+
+      topicGrid.querySelectorAll('.open-fc-deck-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openFlashcardDeckModal(activeFlashcardCourse, btn.dataset.fcTopic);
+        });
+      });
+    }
+
+    function openFlashcardDeckModal(course, topic) {
+      const cards = state.flashcards.filter(
+        f => f.course.trim().toUpperCase() === course && f.topic.trim() === topic
+      );
+      document.getElementById('fc-modal-course').textContent = course;
+      document.getElementById('fc-modal-topic').textContent = topic;
+      document.getElementById('fc-modal-count').textContent = `${cards.length} Flashcard${cards.length === 1 ? '' : 's'}`;
+
+      const scrollList = document.getElementById('fc-modal-scroll-list');
+      scrollList.innerHTML = cards.map((card, i) => `
+        <div class="fc-interactive-card cursor-pointer rounded-2xl border border-slateBg-200 bg-white shadow-xs hover:border-gold-500 transition overflow-hidden">
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider mb-2">
+              <span class="text-oxford-700">Card ${i + 1} of ${cards.length} • Concept</span>
+              <span class="fc-side-badge px-2 py-0.5 rounded bg-slateBg-100 text-slate-600">Tap to Reveal Notes</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-extrabold text-oxford-900">${escapeHtml(card.front)}</h4>
+            <div class="fc-back-content hidden mt-4 pt-4 border-t border-slateBg-100 text-xs sm:text-sm text-slate-700 leading-relaxed bg-slateBg-50 p-4 rounded-xl">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-oxford-700 mb-1">High-Yield Explanation:</span>
+              ${escapeHtml(card.back)}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      scrollList.querySelectorAll('.fc-interactive-card').forEach(cardEl => {
+        cardEl.addEventListener('click', () => {
+          const backEl = cardEl.querySelector('.fc-back-content');
+          const badgeEl = cardEl.querySelector('.fc-side-badge');
+          const isHidden = backEl.classList.contains('hidden');
+          if (isHidden) {
+            backEl.classList.remove('hidden');
+            badgeEl.textContent = 'Hide Notes';
+          } else {
+            backEl.classList.add('hidden');
+            badgeEl.textContent = 'Tap to Reveal Notes';
+          }
+        });
+      });
+
+      const modal = document.getElementById('flashcard-deck-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('close-fc-modal').addEventListener('click', () => {
+      const modal = document.getElementById('flashcard-deck-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    function renderTextbooksSection() {
+      const filterContainer = document.getElementById('tb-course-filter');
+      const grid = document.getElementById('textbooks-grid');
+      const courses = ['ALL', ...Array.from(new Set(state.textbooks.map(t => t.course.trim().toUpperCase()))).sort()];
+
+      if (!courses.includes(activeTextbookFilter)) activeTextbookFilter = 'ALL';
+
+      filterContainer.innerHTML = courses.map(c => {
+        const active = c === activeTextbookFilter;
+        return `
+          <button type="button" data-tb-course="${escapeHtml(c)}"
+            class="tb-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${active
+              ? 'bg-oxford-900 text-gold-400 shadow'
+              : 'bg-slateBg-100 hover:bg-slateBg-200 text-slate-700'}">
+            ${c === 'ALL' ? 'All Courses' : escapeHtml(c)}
+          </button>
+        `;
+      }).join('');
+
+      filterContainer.querySelectorAll('.tb-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTextbookFilter = btn.dataset.tbCourse;
+          renderTextbooksSection();
+        });
+      });
+
+      const filtered = activeTextbookFilter === 'ALL'
+        ? state.textbooks
+        : state.textbooks.filter(t => t.course.trim().toUpperCase() === activeTextbookFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-8 text-center rounded-2xl bg-slateBg-50 border border-dashed border-slate-300 text-sm text-slate-500">No textbooks available under this filter yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(tb => `
+        <a href="${escapeHtml(tb.link)}" target="_blank" rel="noopener noreferrer"
+          class="group p-5 rounded-2xl bg-slateBg-50 hover:bg-oxford-900 border border-slateBg-200 hover:border-gold-500 transition flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-oxford-900 group-hover:bg-gold-500 text-gold-400 group-hover:text-oxford-950 text-xs font-extrabold transition">
+                ${escapeHtml(tb.course)}
+              </span>
+              <span class="text-xs font-bold text-slate-500 group-hover:text-gold-300 flex items-center gap-1">
+                <span>Google Drive</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </span>
+            </div>
+            <h4 class="text-sm sm:text-base font-extrabold text-oxford-900 group-hover:text-white leading-snug transition">
+              ${escapeHtml(tb.title)}
+            </h4>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slateBg-200 group-hover:border-oxford-700 text-xs font-bold text-oxford-700 group-hover:text-gold-400">
+            Open &amp; Download PDF →
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderStudentHistory() {
+      const list = document.getElementById('student-history-list');
+      if (!currentUser) return;
+
+      const mine = state.history.filter(
+        h => h.studentMatric.trim().toUpperCase() === currentUser.matric.trim().toUpperCase()
+      );
+
+      if (mine.length === 0) {
+        list.innerHTML = `
+          <div class="p-10 text-center rounded-2xl bg-slateBg-50 border border-dashed border-slate-300">
+            <p class="text-sm font-bold text-slate-600">No mock examination history yet.</p>
+            <p class="text-xs text-slate-400 mt-1">Complete a Practice CBT session to save your score and review corrections here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = mine.map(rec => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-slateBg-50 border border-slateBg-200 hover:border-gold-500 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="cursor-pointer flex-1 view-history-rec-btn" data-hid="${escapeHtml(rec.id)}">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-lg bg-oxford-900 text-gold-400 text-xs font-extrabold">${rec.score} / ${rec.total} (${rec.percent}%)</span>
+              <span class="text-xs font-bold text-oxford-900">${escapeHtml(rec.courses.join(', '))}</span>
+            </div>
+            <p class="text-xs text-slate-500">Taken on ${escapeHtml(rec.date)} • Click to view questions &amp; corrections</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-hid="${escapeHtml(rec.id)}"
+              class="view-history-rec-btn px-3.5 py-2 rounded-xl bg-oxford-900 hover:bg-oxford-800 text-gold-400 text-xs font-bold transition">
+              Review Corrections
+            </button>
+            <button type="button" data-hid="${escapeHtml(rec.id)}" title="Delete Record"
+              class="del-history-rec-btn p-2 rounded-xl bg-white hover:bg-red-50 border border-slateBg-200 hover:border-red-300 text-slate-500 hover:text-red-600 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.view-history-rec-btn').forEach(el => {
+        el.addEventListener('click', () => {
+          const rec = state.history.find(h => h.id === el.dataset.hid);
+          if (rec) {
+            resultReturnTarget = 'history';
+            renderResultAndCorrections(rec);
+          }
+        });
+      });
+
+      list.querySelectorAll('.del-history-rec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showConfirm('Delete History Entry?', 'Remove this mock exam record from Firestore?', async () => {
+            try {
+              await deleteDoc(doc(db, 'history', btn.dataset.hid));
+              state.history = state.history.filter(h => h.id !== btn.dataset.hid);
+              renderStudentHistory();
+              showToast('History record deleted.');
+            } catch (err) {
+              showToast('Failed to delete history record.', 'error');
+            }
+          });
+        });
+      });
+    }
+
+    function initAdminPortal() {
+      setAdminTab('students');
+      renderAdminStudentsList();
+      renderAdminQuestionsOverview();
+      renderAdminQuestionsList();
+      renderAdminFlashcardsList();
+      renderAdminTextbooksList();
+      updateAdminMaintenanceStats();
+    }
+
+    function setAdminTab(tabName) {
+      ['atab-students', 'atab-questions', 'atab-flashcards', 'atab-textbooks', 'atab-maintenance'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(`atab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.atab === tabName) {
+          btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-oxford-900 text-gold-400 shadow transition';
+        } else {
+          btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slateBg-200 hover:bg-slateBg-100 transition';
+        }
+      });
+    }
+
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const t = btn.dataset.atab;
+        await refreshAllFirestoreData();
+        if (t === 'students') renderAdminStudentsList();
+        if (t === 'questions') {
+          renderAdminQuestionsOverview();
+          renderAdminQuestionsList();
+        }
+        if (t === 'flashcards') renderAdminFlashcardsList();
+        if (t === 'textbooks') renderAdminTextbooksList();
+        if (t === 'maintenance') updateAdminMaintenanceStats();
+        setAdminTab(t);
+      });
+    });
+
+    document.getElementById('admin-logo-upload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          await setDoc(doc(db, 'portalSettings', 'main'), {
+            customLogoDataUrl: reader.result,
+            initialized: true
+          }, { merge: true });
+          state.customLogoDataUrl = reader.result;
+          renderEmblems();
+          showToast('Class logo saved to Firestore!');
+        } catch (err) {
+          showToast('Could not save logo (file may exceed Firestore document size limit).', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('admin-logo-reset').addEventListener('click', async () => {
+      try {
+        await setDoc(doc(db, 'portalSettings', 'main'), {
+          customLogoDataUrl: LOGO_URL,
+          initialized: true
+        }, { merge: true });
+        state.customLogoDataUrl = LOGO_URL;
+        renderEmblems();
+        showToast('Restored default Aurelius Class emblem.');
+      } catch (err) {
+        showToast('Failed to reset logo in Firestore.', 'error');
+      }
+    });
+
+    function resetStudentForm() {
+      document.getElementById('edit-student-id').value = '';
+      document.getElementById('reg-student-form-title').textContent = 'Register New Student';
+      document.getElementById('reg-student-submit-btn').textContent = 'Add Student to Register';
+      document.getElementById('cancel-edit-student-btn').classList.add('hidden');
+      document.getElementById('admin-register-student-form').reset();
+    }
+
+    document.getElementById('cancel-edit-student-btn').addEventListener('click', resetStudentForm);
+
+    document.getElementById('admin-register-student-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-student-id').value.trim();
+      const name = document.getElementById('reg-student-name').value.trim();
+      const matric = document.getElementById('reg-student-matric').value.trim().toUpperCase();
+
+      if (state.students.some(s => s.matric.toUpperCase() === matric && s.id !== editId)) {
+        showToast('This matriculation number is already registered.', 'error');
+        return;
+      }
+
+      try {
+        if (editId) {
+          const existing = state.students.find(s => s.id === editId);
+          await updateDoc(doc(db, 'students', editId), { name, matric });
+
+          if (existing && existing.matric.toUpperCase() !== matric) {
+            const matchingHistory = state.history.filter(
+              h => h.studentMatric.toUpperCase() === existing.matric.toUpperCase()
+            );
+            await Promise.all(
+              matchingHistory.map(h => updateDoc(doc(db, 'history', h.id), { studentMatric: matric }))
+            );
+          }
+
+          await refreshAllFirestoreData();
+          resetStudentForm();
+          renderAdminStudentsList();
+          showToast(`Updated account: ${name} (${matric}).`);
+          return;
+        }
+
+        const newId = 'stu-' + Date.now();
+        await setDoc(doc(db, 'students', newId), { name, matric });
+        await refreshAllFirestoreData();
+        resetStudentForm();
+        renderAdminStudentsList();
+        showToast(`${name} (${matric}) registered in Firestore.`);
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to save student to Firestore.', 'error');
+      }
+    });
+
+    document.getElementById('admin-student-search').addEventListener('input', renderAdminStudentsList);
+
+    function renderAdminStudentsList() {
+      const query = document.getElementById('admin-student-search').value.trim().toLowerCase();
+      const container = document.getElementById('admin-students-list');
+      const filtered = state.students.filter(
+        s => s.name.toLowerCase().includes(query) || s.matric.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="py-8 text-center text-xs text-slate-400">No matching students found.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => `
+        <div class="py-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-oxford-900">${escapeHtml(s.name)}</div>
+            <div class="text-xs font-mono font-semibold text-oxford-700">${escapeHtml(s.matric)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-sid="${escapeHtml(s.id)}"
+              class="edit-student-btn px-3 py-1.5 rounded-lg bg-slateBg-100 hover:bg-slateBg-200 text-oxford-900 text-xs font-bold transition">
+              Edit
+            </button>
+            <button type="button" data-sid="${escapeHtml(s.id)}"
+              class="del-student-btn px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">
+              Remove
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.edit-student-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const stu = state.students.find(s => s.id === btn.dataset.sid);
+          if (!stu) return;
+          document.getElementById('edit-student-id').value = stu.id;
+          document.getElementById('reg-student-name').value = stu.name;
+          document.getElementById('reg-student-matric').value = stu.matric;
+          document.getElementById('reg-student-form-title').textContent = 'Edit Student Account';
+          document.getElementById('reg-student-submit-btn').textContent = 'Update Student Account';
+          document.getElementById('cancel-edit-student-btn').classList.remove('hidden');
+          document.getElementById('reg-student-name').focus();
+        });
+      });
+
+      container.querySelectorAll('.del-student-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showConfirm('Remove Student?', 'Remove this student from the Aurelius Class login register in Firestore?', async () => {
+            try {
+              await deleteDoc(doc(db, 'students', btn.dataset.sid));
+              await refreshAllFirestoreData();
+              renderAdminStudentsList();
+              showToast('Student removed from register.');
+            } catch (err) {
+              showToast('Failed to remove student.', 'error');
+            }
+          });
+        });
+      });
+    }
+
+    function resetQuestionForm() {
+      document.getElementById('edit-q-id').value = '';
+      document.getElementById('sq-form-title').textContent = 'Upload Single Question';
+      document.getElementById('sq-submit-btn').textContent = 'Save Question to Bank';
+      document.getElementById('cancel-edit-q-btn').classList.add('hidden');
+      document.getElementById('admin-single-q-form').reset();
+    }
+
+    document.getElementById('cancel-edit-q-btn').addEventListener('click', resetQuestionForm);
+
+    document.getElementById('admin-single-q-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-q-id').value.trim();
+      const qData = {
+        course: document.getElementById('sq-course').value.trim().toUpperCase(),
+        topic: document.getElementById('sq-topic').value.trim(),
+        question: document.getElementById('sq-text').value.trim(),
+        options: {
+          A: document.getElementById('sq-opt-a').value.trim(),
+          B: document.getElementById('sq-opt-b').value.trim(),
+          C: document.getElementById('sq-opt-c').value.trim(),
+          D: document.getElementById('sq-opt-d').value.trim()
+        },
+        answer: document.getElementById('sq-answer').value,
+        explanation: document.getElementById('sq-explanation').value.trim()
+      };
+
+      try {
+        if (editId) {
+          await setDoc(doc(db, 'questions', editId), qData);
+          await refreshAllFirestoreData();
+          resetQuestionForm();
+          renderAdminQuestionsOverview();
+          renderAdminQuestionsList();
+          showToast(`Question updated under ${qData.course} (${qData.topic}).`);
+          return;
+        }
+
+        const newId = 'q-' + Date.now();
+        await setDoc(doc(db, 'questions', newId), qData);
+        await refreshAllFirestoreData();
+        resetQuestionForm();
+        renderAdminQuestionsOverview();
+        renderAdminQuestionsList();
+        showToast(`Question saved to Firestore under ${qData.course} (${qData.topic}).`);
+      } catch (err) {
+        showToast('Failed to save question to Firestore.', 'error');
+      }
+    });
+
+    document.getElementById('load-q-json-template-btn').addEventListener('click', () => {
+      document.getElementById('bulk-q-json-textarea').value = JSON.stringify([
+        {
+          course: "",
+          topic: "",
+          question: "",
+          options: { A: "", B: "", C: "", D: "" },
+          answer: "",
+          explanation: ""
+        }
+      ], null, 2);
+    });
+
+    document.getElementById('q-json-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('bulk-q-json-textarea').value = reader.result;
+        showToast('JSON file loaded into editor. Click "Import JSON Questions" to save.');
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('process-bulk-q-btn').addEventListener('click', async () => {
+      const raw = document.getElementById('bulk-q-json-textarea').value.trim();
+      if (!raw) {
+        showToast('Paste valid JSON question array first.', 'error');
+        return;
+      }
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr) || arr.length === 0) throw new Error('JSON must be a non-empty array.');
+
+        const itemsToSave = arr.map((item, idx) => {
+          if (!item.course || !item.topic || !item.question || !item.options || !item.answer) {
+            throw new Error(`Item #${idx + 1} is missing required fields (course, topic, question, options, answer).`);
+          }
+          const ans = String(item.answer).trim().toUpperCase();
+          if (!['A', 'B', 'C', 'D'].includes(ans)) {
+            throw new Error(`Item #${idx + 1} answer must be A, B, C, or D.`);
+          }
+          return {
+            id: 'q-' + Date.now() + '-' + idx,
+            data: {
+              course: String(item.course).trim().toUpperCase(),
+              topic: String(item.topic).trim(),
+              question: String(item.question).trim(),
+              options: {
+                A: String(item.options.A || ''),
+                B: String(item.options.B || ''),
+                C: String(item.options.C || ''),
+                D: String(item.options.D || '')
+              },
+              answer: ans,
+              explanation: String(item.explanation || 'Refer to departmental lecture material.').trim()
+            }
+          };
+        });
+
+        await Promise.all(itemsToSave.map(entry => setDoc(doc(db, 'questions', entry.id), entry.data)));
+        await refreshAllFirestoreData();
+        document.getElementById('bulk-q-json-textarea').value = '';
+        renderAdminQuestionsOverview();
+        renderAdminQuestionsList();
+        showToast(`Imported ${itemsToSave.length} question${itemsToSave.length === 1 ? '' : 's'} to Firestore!`);
+      } catch (err) {
+        showToast(`Error: ${err.message}`, 'error');
+      }
+    });
+
+    function renderAdminQuestionsOverview() {
+      document.getElementById('admin-total-q-badge').textContent = `${state.questions.length} Questions`;
+      const structure = getCourseTopicMap(state.questions);
+      const container = document.getElementById('admin-question-summary-list');
+
+      container.innerHTML = Object.keys(structure).map(course => {
+        const count = state.questions.filter(q => q.course.trim().toUpperCase() === course).length;
+        return `
+          <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-extrabold text-sm text-oxford-900">${escapeHtml(course)}</span>
+              <span class="text-xs font-bold text-oxford-700">${count} Qs</span>
+            </div>
+            <p class="text-xs text-slate-500">Topics: ${escapeHtml(structure[course].join(', '))}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('admin-q-search').addEventListener('input', renderAdminQuestionsList);
+
+    function renderAdminQuestionsList() {
+      const query = document.getElementById('admin-q-search').value.trim().toLowerCase();
+      const container = document.getElementById('admin-questions-list');
+      const filtered = state.questions.filter(q =>
+        q.course.toLowerCase().includes(query) ||
+        q.topic.toLowerCase().includes(query) ||
+        q.question.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="py-6 text-center text-xs text-slate-400">No matching questions found.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => `
+        <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded bg-oxford-900 text-gold-400 text-[10px] font-extrabold">${escapeHtml(q.course)}</span>
+              <span class="text-xs font-bold text-slate-600">${escapeHtml(q.topic)}</span>
+              <span class="text-[11px] font-extrabold text-emerald-700">• Ans: ${escapeHtml(q.answer)}</span>
+            </div>
+            <p class="text-sm font-bold text-oxford-900">${escapeHtml(q.question)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-qid="${escapeHtml(q.id)}"
+              class="edit-q-btn px-3 py-1.5 rounded-lg bg-white hover:bg-slateBg-100 border border-slateBg-200 text-oxford-900 text-xs font-bold transition">
+              Edit
+            </button>
+            <button type="button" data-qid="${escapeHtml(q.id)}"
+              class="del-q-btn px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.edit-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = state.questions.find(item => item.id === btn.dataset.qid);
+          if (!q) return;
+          document.getElementById('edit-q-id').value = q.id;
+          document.getElementById('sq-course').value = q.course;
+          document.getElementById('sq-topic').value = q.topic;
+          document.getElementById('sq-text').value = q.question;
+          document.getElementById('sq-opt-a').value = q.options.A || '';
+          document.getElementById('sq-opt-b').value = q.options.B || '';
+          document.getElementById('sq-opt-c').value = q.options.C || '';
+          document.getElementById('sq-opt-d').value = q.options.D || '';
+          document.getElementById('sq-answer').value = q.answer;
+          document.getElementById('sq-explanation').value = q.explanation || '';
+          document.getElementById('sq-form-title').textContent = 'Edit Question';
+          document.getElementById('sq-submit-btn').textContent = 'Update Question';
+          document.getElementById('cancel-edit-q-btn').classList.remove('hidden');
+          document.getElementById('sq-course').focus();
+        });
+      });
+
+      container.querySelectorAll('.del-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showConfirm('Delete Question?', 'Permanently remove this question from Firestore?', async () => {
+            try {
+              await deleteDoc(doc(db, 'questions', btn.dataset.qid));
+              await refreshAllFirestoreData();
+              renderAdminQuestionsOverview();
+              renderAdminQuestionsList();
+              showToast('Question deleted.');
+            } catch (err) {
+              showToast('Failed to delete question.', 'error');
+            }
+          });
+        });
+      });
+    }
+
+    function resetFlashcardForm() {
+      document.getElementById('edit-fc-id').value = '';
+      document.getElementById('fc-form-title').textContent = 'Create Topic Flashcard';
+      document.getElementById('fc-submit-btn').textContent = 'Save Flashcard';
+      document.getElementById('cancel-edit-fc-btn').classList.add('hidden');
+      document.getElementById('admin-fc-form').reset();
+    }
+
+    document.getElementById('cancel-edit-fc-btn').addEventListener('click', resetFlashcardForm);
+
+    document.getElementById('admin-fc-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-fc-id').value.trim();
+      const fcData = {
+        course: document.getElementById('fc-input-course').value.trim().toUpperCase(),
+        topic: document.getElementById('fc-input-topic').value.trim(),
+        front: document.getElementById('fc-input-front').value.trim(),
+        back: document.getElementById('fc-input-back').value.trim()
+      };
+
+      try {
+        if (editId) {
+          await setDoc(doc(db, 'flashcards', editId), fcData);
+          await refreshAllFirestoreData();
+          resetFlashcardForm();
+          renderAdminFlashcardsList();
+          showToast(`Flashcard updated in ${fcData.course} • ${fcData.topic}.`);
+          return;
+        }
+
+        const newId = 'fc-' + Date.now();
+        await setDoc(doc(db, 'flashcards', newId), fcData);
+        await refreshAllFirestoreData();
+        resetFlashcardForm();
+        renderAdminFlashcardsList();
+        showToast(`Flashcard saved to Firestore in ${fcData.course} • ${fcData.topic}.`);
+      } catch (err) {
+        showToast('Failed to save flashcard.', 'error');
+      }
+    });
+
+    document.getElementById('load-fc-json-template-btn').addEventListener('click', () => {
+      document.getElementById('bulk-fc-json-textarea').value = JSON.stringify([
+        {
+          course: "",
+          topic: "",
+          front: "",
+          back: ""
+        }
+      ], null, 2);
+    });
+
+    document.getElementById('process-bulk-fc-btn').addEventListener('click', async () => {
+      const raw = document.getElementById('bulk-fc-json-textarea').value.trim();
+      if (!raw) {
+        showToast('Paste valid JSON flashcards first.', 'error');
+        return;
+      }
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr) || arr.length === 0) throw new Error('JSON must be a non-empty array.');
+
+        const itemsToSave = arr.map((item, idx) => {
+          if (!item.course || !item.topic || !item.front || !item.back) {
+            throw new Error(`Flashcard #${idx + 1} missing required fields (course, topic, front, back).`);
+          }
+          return {
+            id: 'fc-' + Date.now() + '-' + idx,
+            data: {
+              course: String(item.course).trim().toUpperCase(),
+              topic: String(item.topic).trim(),
+              front: String(item.front).trim(),
+              back: String(item.back).trim()
+            }
+          };
+        });
+
+        await Promise.all(itemsToSave.map(entry => setDoc(doc(db, 'flashcards', entry.id), entry.data)));
+        await refreshAllFirestoreData();
+        document.getElementById('bulk-fc-json-textarea').value = '';
+        renderAdminFlashcardsList();
+        showToast(`Imported ${itemsToSave.length} flashcard${itemsToSave.length === 1 ? '' : 's'} to Firestore!`);
+      } catch (err) {
+        showToast(`Error: ${err.message}`, 'error');
+      }
+    });
+
+    document.getElementById('admin-fc-search').addEventListener('input', renderAdminFlashcardsList);
+
+    function renderAdminFlashcardsList() {
+      const query = document.getElementById('admin-fc-search').value.trim().toLowerCase();
+      const container = document.getElementById('admin-flashcards-list');
+      const filtered = state.flashcards.filter(f =>
+        f.course.toLowerCase().includes(query) ||
+        f.topic.toLowerCase().includes(query) ||
+        f.front.toLowerCase().includes(query) ||
+        f.back.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="py-6 text-center text-xs text-slate-400">No flashcards found.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(f => `
+        <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded bg-oxford-900 text-gold-400 text-[10px] font-extrabold">${escapeHtml(f.course)}</span>
+              <span class="text-xs font-bold text-slate-600">${escapeHtml(f.topic)}</span>
+            </div>
+            <div class="text-sm font-bold text-oxford-900">${escapeHtml(f.front)}</div>
+            <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">${escapeHtml(f.back)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-fcid="${escapeHtml(f.id)}"
+              class="edit-fc-btn px-3 py-1.5 rounded-lg bg-white hover:bg-slateBg-100 border border-slateBg-200 text-oxford-900 text-xs font-bold transition">
+              Edit
+            </button>
+            <button type="button" data-fcid="${escapeHtml(f.id)}"
+              class="del-fc-btn px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.edit-fc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fc = state.flashcards.find(item => item.id === btn.dataset.fcid);
+          if (!fc) return;
+          document.getElementById('edit-fc-id').value = fc.id;
+          document.getElementById('fc-input-course').value = fc.course;
+          document.getElementById('fc-input-topic').value = fc.topic;
+          document.getElementById('fc-input-front').value = fc.front;
+          document.getElementById('fc-input-back').value = fc.back;
+          document.getElementById('fc-form-title').textContent = 'Edit Flashcard';
+          document.getElementById('fc-submit-btn').textContent = 'Update Flashcard';
+          document.getElementById('cancel-edit-fc-btn').classList.remove('hidden');
+          document.getElementById('fc-input-course').focus();
+        });
+      });
+
+      container.querySelectorAll('.del-fc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showConfirm('Delete Flashcard?', 'Remove this flashcard from Firestore?', async () => {
+            try {
+              await deleteDoc(doc(db, 'flashcards', btn.dataset.fcid));
+              await refreshAllFirestoreData();
+              renderAdminFlashcardsList();
+              showToast('Flashcard deleted.');
+            } catch (err) {
+              showToast('Failed to delete flashcard.', 'error');
+            }
+          });
+        });
+      });
+    }
+
+    function resetTextbookForm() {
+      document.getElementById('edit-tb-id').value = '';
+      document.getElementById('tb-form-title').textContent = 'Add Textbook / PDF Drive Link';
+      document.getElementById('tb-submit-btn').textContent = 'Publish Textbook Link';
+      document.getElementById('cancel-edit-tb-btn').classList.add('hidden');
+      document.getElementById('admin-tb-form').reset();
+    }
+
+    document.getElementById('cancel-edit-tb-btn').addEventListener('click', resetTextbookForm);
+
+    document.getElementById('admin-tb-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-tb-id').value.trim();
+      const tbData = {
+        course: document.getElementById('tb-input-course').value.trim().toUpperCase(),
+        title: document.getElementById('tb-input-title').value.trim(),
+        link: document.getElementById('tb-input-link').value.trim()
+      };
+
+      try {
+        if (editId) {
+          await setDoc(doc(db, 'textbooks', editId), tbData);
+          await refreshAllFirestoreData();
+          resetTextbookForm();
+          renderAdminTextbooksList();
+          showToast('Textbook Google Drive link updated in Firestore!');
+          return;
+        }
+
+        const newId = 'tb-' + Date.now();
+        await setDoc(doc(db, 'textbooks', newId), tbData);
+        await refreshAllFirestoreData();
+        resetTextbookForm();
+        renderAdminTextbooksList();
+        showToast('Textbook Google Drive link published to Firestore!');
+      } catch (err) {
+        showToast('Failed to save textbook link.', 'error');
+      }
+    });
+
+    function renderAdminTextbooksList() {
+      const container = document.getElementById('admin-textbooks-list');
+      if (state.textbooks.length === 0) {
+        container.innerHTML = `<p class="py-8 text-center text-xs text-slate-400">No textbooks published yet.</p>`;
+        return;
+      }
+      container.innerHTML = state.textbooks.map(tb => `
+        <div class="p-4 rounded-2xl bg-slateBg-50 border border-slateBg-200 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="px-2 py-0.5 rounded bg-oxford-900 text-gold-400 text-[10px] font-extrabold">${escapeHtml(tb.course)}</span>
+            <div class="text-sm font-bold text-oxford-900 truncate mt-1">${escapeHtml(tb.title)}</div>
+            <a href="${escapeHtml(tb.link)}" target="_blank" rel="noopener noreferrer" class="text-xs text-oxford-600 hover:underline truncate block">${escapeHtml(tb.link)}</a>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-tbid="${escapeHtml(tb.id)}"
+              class="edit-tb-btn px-3 py-1.5 rounded-lg bg-white hover:bg-slateBg-100 border border-slateBg-200 text-oxford-900 text-xs font-bold transition">
+              Edit
+            </button>
+            <button type="button" data-tbid="${escapeHtml(tb.id)}"
+              class="del-tb-btn px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.edit-tb-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tb = state.textbooks.find(item => item.id === btn.dataset.tbid);
+          if (!tb) return;
+          document.getElementById('edit-tb-id').value = tb.id;
+          document.getElementById('tb-input-course').value = tb.course;
+          document.getElementById('tb-input-title').value = tb.title;
+          document.getElementById('tb-input-link').value = tb.link;
+          document.getElementById('tb-form-title').textContent = 'Edit Textbook / PDF Drive Link';
+          document.getElementById('tb-submit-btn').textContent = 'Update Textbook Link';
+          document.getElementById('cancel-edit-tb-btn').classList.remove('hidden');
+          document.getElementById('tb-input-course').focus();
+        });
+      });
+
+      container.querySelectorAll('.del-tb-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await deleteDoc(doc(db, 'textbooks', btn.dataset.tbid));
+            await refreshAllFirestoreData();
+            renderAdminTextbooksList();
+            showToast('Textbook link removed.');
+          } catch (err) {
+            showToast('Failed to remove textbook link.', 'error');
+          }
+        });
+      });
+    }
+
+    function updateAdminMaintenanceStats() {
+      document.getElementById('stat-q-count').textContent = state.questions.length;
+      document.getElementById('stat-fc-count').textContent = state.flashcards.length;
+      document.getElementById('stat-hist-count').textContent = state.history.length;
+    }
+
+    document.getElementById('admin-wipe-history-btn').addEventListener('click', () => {
+      showConfirm(
+        'Clear All Student History?',
+        'This will permanently delete all saved student mock exam history records from Firestore. Student accounts, questions, flashcards, and textbooks will remain intact.',
+        async () => {
+          try {
+            const snap = await getDocs(collection(db, 'history'));
+            await Promise.all(snap.docs.map(d => deleteDoc(doc(db, 'history', d.id))));
+            state.history = [];
+            updateAdminMaintenanceStats();
+            showToast('All student history records cleared from Firestore.');
+          } catch (err) {
+            showToast('Failed to clear history records.', 'error');
+          }
+        }
+      );
+    });
+
+    renderEmblems();
+    switchView('login');
+    refreshAllFirestoreData();
+  </script>
+</body>
+</html>
